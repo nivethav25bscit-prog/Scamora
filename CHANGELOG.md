@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8ed1445] - 2026-12-24 15:09:45 IST
+
+- **Progression**: `8903fa5` --> `ecf8f09` --> `8ed1445`
+- **Old Commit Hash**: `8903fa5`
+- **New Commit Hash**: `8ed1445`
+- **Timestamp (IST)**: `2026-12-24 15:09:45 IST`
+- **Commit Message**: `Complete Scamora testing and final polish.`
+
+### Progression Summary
+Created `Source-Code/app.json` for Expo Android/web builds (`com.scamora.app`, edge-to-edge, dark status bar, notification permissions) and updated `Source-Code/package.json` entry/scripts.
+Fixed relative `.js` imports in `scamCategories.js` and `search.js` for clean ESM compatibility.
+Added `Source-Code/tests/scamora.test.mjs` and verified 7/7 tests pass across theme, validation, categories, quiz bank, search, translations, and screen files.
+
+### Keylogger Report
+No `.log` files were present in `setup/keylogger/Windows/logs/` (only `.gitkeep` exists).
+The keylogger was not active during this session, so no keystroke comparison is available for commit `8ed1445`.
+
+---
+
 ## [8903fa5] - 2026-12-24 15:06:40 IST
 
 - **Progression**: `ed71ced` --> `2c96b99` --> `8903fa5`

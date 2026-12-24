@@ -171,6 +171,24 @@ export default function HomeScreen({ navigation }) {
         <Text style={styles.quizChevron}>›</Text>
       </TouchableOpacity>
 
+      {/* Real-Life Examples Shortcut */}
+      <TouchableOpacity
+        activeOpacity={0.85}
+        onPress={() => navigation.navigate('ScamExamples')}
+        style={styles.examplesShortcut}
+      >
+        <Text style={styles.rightsShortcutIcon}>🔍</Text>
+        <View style={styles.rightsShortcutTextWrap}>
+          <Text style={styles.examplesShortcutTitle}>
+            Real-Life Scam Examples
+          </Text>
+          <Text style={styles.rightsShortcutSubtitle}>
+            Spot red flags in messages, job offers, links &amp; payment traps
+          </Text>
+        </View>
+        <Text style={styles.examplesChevron}>›</Text>
+      </TouchableOpacity>
+
       {/* Category List Heading */}
       <View style={styles.sectionHeaderRow}>
         <Text style={styles.sectionTitle}>Scam Categories</Text>
@@ -448,6 +466,28 @@ const styles = StyleSheet.create({
   },
   quizChevron: {
     color: colors.neonCyan,
+    fontSize: 24,
+    fontWeight: typography.fontWeight.bold,
+    paddingLeft: spacing.sm,
+  },
+  examplesShortcut: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 213, 79, 0.10)',
+    borderRadius: borderRadius.lg,
+    borderWidth: 1,
+    borderColor: colors.warningYellow,
+    padding: spacing.md,
+    marginBottom: spacing.lg,
+  },
+  examplesShortcutTitle: {
+    color: colors.warningYellow,
+    fontSize: typography.fontSize.md,
+    fontWeight: typography.fontWeight.bold,
+    marginBottom: 2,
+  },
+  examplesChevron: {
+    color: colors.warningYellow,
     fontSize: 24,
     fontWeight: typography.fontWeight.bold,
     paddingLeft: spacing.sm,

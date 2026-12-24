@@ -4,6 +4,7 @@ import HomeScreen from '../screens/HomeScreen';
 import QuizScreen from '../screens/QuizScreen';
 import RightsScreen from '../screens/RightsScreen';
 import ScamDetailsScreen from '../screens/ScamDetailsScreen';
+import ScamExamplesScreen from '../screens/ScamExamplesScreen';
 import { colors } from '../theme/theme';
 
 const Stack = createNativeStackNavigator();
@@ -40,6 +41,11 @@ export default function AppStack() {
         name="Quiz"
         component={QuizScreen}
         options={{ title: 'Awareness Quiz' }}
+      />
+      <Stack.Screen
+        name="ScamExamples"
+        component={ScamExamplesScreen}
+        options={{ title: 'Real-Life Examples' }}
       />
     </Stack.Navigator>
   );

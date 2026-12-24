@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [36d9628] - 2026-12-24 12:43:20 IST
+
+- **Progression**: `e4ffb96` --> `1283ccb` --> `36d9628`
+- **Old Commit Hash**: `e4ffb96`
+- **New Commit Hash**: `36d9628`
+- **Timestamp (IST)**: `2026-12-24 12:43:20 IST`
+- **Commit Message**: `Implement local authentication`
+
+### Progression Summary
+Created `Source-Code/src/context/AuthContext.js` providing `register`, `login`, and `logout` functions backed by `AsyncStorage` (`@scamora_users` and `@scamora_session`).
+Handled duplicate email accounts, missing accounts, incorrect passwords, and storage/registration errors with descriptive error messages.
+Wired `AuthProvider` and `useAuth` into `App.js`, `RootNavigator.js`, `AuthStack.js`, `AppStack.js`, `LoginScreen.js`, `RegisterScreen.js`, and `HomeScreen.js`.
+
+### Keylogger Report
+No `.log` files were present in `setup/keylogger/Windows/logs/` (only `.gitkeep` exists).
+The keylogger was not active during this session, so no keystroke comparison is available for commit `36d9628`.
+
+---
+
 ## [e4ffb96] - 2026-12-24 12:36:45 IST
 
 - **Progression**: `cdc94bf` --> `9bbf50b` --> `e4ffb96`

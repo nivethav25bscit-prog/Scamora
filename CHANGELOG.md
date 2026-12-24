@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [cdc94bf] - 2026-12-24 12:21:30 IST
+
+- **Progression**: `23b7b94` --> `59d7a02` --> `cdc94bf`
+- **Old Commit Hash**: `23b7b94`
+- **New Commit Hash**: `cdc94bf`
+- **Timestamp (IST)**: `2026-12-24 12:21:30 IST`
+- **Commit Message**: `Create welcome screen`
+
+### Progression Summary
+Created `Source-Code/lib/screens/welcome_screen.dart` implementing the futuristic dark `WelcomeScreen` using `ScamoraColors`, `ScamoraSpacing`, `ScamoraRadius`, and `ScamoraShadows`.
+Added a custom-drawn cybersecurity shield illustration with radar rings, orbiting neon cyan nodes, and an inner lock emblem.
+Included the SCAMORA gradient wordmark, the tagline "Stay Alert. Stay Safe. Stop Scams.", and Login / Register action buttons.
+
+### Keylogger Report
+No `.log` files were present in `setup/keylogger/Windows/logs/` (only `.gitkeep` exists).
+The keylogger was not active during this session, so no keystroke comparison is available for commit `cdc94bf`.
+
+---
+
 ## [23b7b94] - 2026-12-24 12:15:30 IST
 
 - **Progression**: `0bc95d4` --> `23b7b94`

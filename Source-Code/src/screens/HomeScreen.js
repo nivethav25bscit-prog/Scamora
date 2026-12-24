@@ -1,22 +1,24 @@
 import React, { useMemo, useState } from 'react';
 import {
   Alert,
+  FlatList,
   SafeAreaView,
-  ScrollView,
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
+import ScamCategoryCard from '../components/ScamCategoryCard';
 import { useAuth } from '../context/AuthContext';
+import scamCategories from '../data/scamCategories';
 import { borderRadius, colors, shadows, spacing, typography } from '../theme/theme';
 
 const AWARENESS_STATS = [
   {
     id: 'topics',
-    value: '6',
-    label: 'Legal Topics',
+    value: String(scamCategories.length),
+    label: 'Scam Guides',
     accent: colors.neonCyan,
   },
   {
@@ -33,63 +35,19 @@ const AWARENESS_STATS = [
   },
 ];
 
-const CATEGORY_SHORTCUTS = [
-  {
-    id: 'definitions',
-    title: 'Definitions',
-    subtitle: 'Phishing, spoofing & fraud terms',
-    icon: '📘',
-    accent: colors.neonCyan,
-  },
-  {
-    id: 'rights',
-    title: 'Your Rights',
-    subtitle: 'Consumer & cyber victim laws',
-    icon: '⚖️',
-    accent: colors.emeraldGreen,
-  },
-  {
-    id: 'responsibilities',
-    title: 'Responsibilities',
-    subtitle: 'Safe reporting & digital duties',
-    icon: '🛡️',
-    accent: colors.skyBlue,
-  },
-  {
-    id: 'examples',
-    title: 'Scam Examples',
-    subtitle: 'OTP, UPI & impersonation cases',
-    icon: '🔍',
-    accent: colors.warningYellow,
-  },
-  {
-    id: 'quiz',
-    title: 'Concept Quiz',
-    subtitle: 'Test your scam awareness',
-    icon: '🧠',
-    accent: colors.electricBlue,
-  },
-  {
-    id: 'reference',
-    title: 'Quick Reference',
-    subtitle: 'Concise action checklist',
-    icon: '📋',
-    accent: colors.neonCyan,
-  },
-];
-
-export default function HomeScreen() {
+export default function HomeScreen({ navigation }) {
   const { user, logout } = useAuth();
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
 
   const filteredCategories = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    if (!query) return CATEGORY_SHORTCUTS;
-    return CATEGORY_SHORTCUTS.filter(
+    if (!query) return scamCategories;
+    return scamCategories.filter(
       (item) =>
         item.title.toLowerCase().includes(query) ||
-        item.subtitle.toLowerCase().includes(query)
+        item.description.toLowerCase().includes(query) ||
+        item.warningLevel.toLowerCase().includes(query)
     );
   }, [searchQuery]);
 
@@ -103,146 +61,136 @@ export default function HomeScreen() {
     );
   };
 
-  const handleCategoryPress = (category) => {
-    Alert.alert(category.title, category.subtitle);
-  };
+  const renderHeader = () => (
+    <View>
+      {/* Welcome Header */}
+      <View style={styles.headerRow}>
+        <View style={styles.headerTextWrap}>
+          <View style={styles.statusPill}>
+            <View style={styles.statusDot} />
+            <Text style={styles.statusText}>CYBER DEFENSE ACTIVE</Text>
+          </View>
+          <Text style={styles.welcomeTitle}>
+            Welcome, {user?.name ? user.name : 'Guardian'}
+          </Text>
+          <Text style={styles.welcomeSubtitle}>
+            Stay Alert. Stay Safe. Stop Scams.
+          </Text>
+        </View>
+
+        <TouchableOpacity
+          onPress={logout}
+          style={styles.logoutBtn}
+          accessibilityLabel="Sign out"
+        >
+          <Text style={styles.logoutText}>Sign Out</Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* Search Bar */}
+      <View
+        style={[
+          styles.searchContainer,
+          searchFocused && styles.searchFocused,
+        ]}
+      >
+        <Text style={styles.searchIcon}>🔎</Text>
+        <TextInput
+          value={searchQuery}
+          onChangeText={setSearchQuery}
+          placeholder="Search scam categories, UPI, phishing..."
+          placeholderTextColor={colors.textMuted}
+          onFocus={() => setSearchFocused(true)}
+          onBlur={() => setSearchFocused(false)}
+          style={styles.searchInput}
+          returnKeyType="search"
+        />
+        {searchQuery ? (
+          <TouchableOpacity onPress={() => setSearchQuery('')}>
+            <Text style={styles.clearText}>Clear</Text>
+          </TouchableOpacity>
+        ) : null}
+      </View>
+
+      {/* Scam Awareness Statistics */}
+      <Text style={styles.sectionTitle}>Scam Awareness Snapshot</Text>
+      <View style={styles.statsRow}>
+        {AWARENESS_STATS.map((stat) => (
+          <View key={stat.id} style={styles.statCard}>
+            <Text style={[styles.statValue, { color: stat.accent }]}>
+              {stat.value}
+            </Text>
+            <Text style={styles.statLabel}>{stat.label}</Text>
+          </View>
+        ))}
+      </View>
+
+      {/* Daily Safety Tip */}
+      <View style={styles.tipCard}>
+        <View style={styles.tipHeader}>
+          <Text style={styles.tipBadge}>DAILY SAFETY TIP</Text>
+          <Text style={styles.tipIcon}>⚡</Text>
+        </View>
+        <Text style={styles.tipBody}>
+          Never share OTPs, banking PINs, or screen-sharing codes—even with
+          callers claiming to be bank staff, police, or government officials.
+        </Text>
+      </View>
+
+      {/* Category List Heading */}
+      <View style={styles.sectionHeaderRow}>
+        <Text style={styles.sectionTitle}>Scam Categories</Text>
+        <Text style={styles.sectionCount}>
+          {filteredCategories.length} of {scamCategories.length}
+        </Text>
+      </View>
+    </View>
+  );
+
+  const renderFooter = () => (
+    <TouchableOpacity
+      activeOpacity={0.85}
+      onPress={handleEmergencyHelp}
+      style={styles.emergencyBtn}
+    >
+      <Text style={styles.emergencyIcon}>🚨</Text>
+      <View style={styles.emergencyTextWrap}>
+        <Text style={styles.emergencyTitle}>
+          Emergency Help — Report a Scam
+        </Text>
+        <Text style={styles.emergencySubtitle}>
+          Immediate legal steps, helpline 1930 & evidence checklist
+        </Text>
+      </View>
+    </TouchableOpacity>
+  );
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <ScrollView
-        contentContainerStyle={styles.scrollContent}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-      >
-        {/* Welcome Header */}
-        <View style={styles.headerRow}>
-          <View style={styles.headerTextWrap}>
-            <View style={styles.statusPill}>
-              <View style={styles.statusDot} />
-              <Text style={styles.statusText}>CYBER DEFENSE ACTIVE</Text>
-            </View>
-            <Text style={styles.welcomeTitle}>
-              Welcome, {user?.name ? user.name : 'Guardian'}
-            </Text>
-            <Text style={styles.welcomeSubtitle}>
-              Stay Alert. Stay Safe. Stop Scams.
-            </Text>
-          </View>
-
-          <TouchableOpacity
-            onPress={logout}
-            style={styles.logoutBtn}
-            accessibilityLabel="Sign out"
-          >
-            <Text style={styles.logoutText}>Sign Out</Text>
-          </TouchableOpacity>
-        </View>
-
-        {/* Search Bar */}
-        <View
-          style={[
-            styles.searchContainer,
-            searchFocused && styles.searchFocused,
-          ]}
-        >
-          <Text style={styles.searchIcon}>🔎</Text>
-          <TextInput
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            placeholder="Search legal topics, rights, scam types..."
-            placeholderTextColor={colors.textMuted}
-            onFocus={() => setSearchFocused(true)}
-            onBlur={() => setSearchFocused(false)}
-            style={styles.searchInput}
-            returnKeyType="search"
+      <FlatList
+        data={filteredCategories}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <ScamCategoryCard
+            category={item}
+            onPress={(selected) =>
+              navigation.navigate('ScamDetail', { category: selected })
+            }
           />
-          {searchQuery ? (
-            <TouchableOpacity onPress={() => setSearchQuery('')}>
-              <Text style={styles.clearText}>Clear</Text>
-            </TouchableOpacity>
-          ) : null}
-        </View>
-
-        {/* Scam Awareness Statistics */}
-        <Text style={styles.sectionTitle}>Scam Awareness Snapshot</Text>
-        <View style={styles.statsRow}>
-          {AWARENESS_STATS.map((stat) => (
-            <View key={stat.id} style={styles.statCard}>
-              <Text style={[styles.statValue, { color: stat.accent }]}>
-                {stat.value}
-              </Text>
-              <Text style={styles.statLabel}>{stat.label}</Text>
-            </View>
-          ))}
-        </View>
-
-        {/* Daily Safety Tip */}
-        <View style={styles.tipCard}>
-          <View style={styles.tipHeader}>
-            <Text style={styles.tipBadge}>DAILY SAFETY TIP</Text>
-            <Text style={styles.tipIcon}>⚡</Text>
-          </View>
-          <Text style={styles.tipBody}>
-            Never share OTPs, banking PINs, or screen-sharing codes—even with
-            callers claiming to be bank staff, police, or government officials.
-          </Text>
-        </View>
-
-        {/* Category Shortcuts */}
-        <View style={styles.sectionHeaderRow}>
-          <Text style={styles.sectionTitle}>Awareness Categories</Text>
-          <Text style={styles.sectionCount}>
-            {filteredCategories.length} of {CATEGORY_SHORTCUTS.length}
-          </Text>
-        </View>
-
-        {filteredCategories.length === 0 ? (
+        )}
+        ListHeaderComponent={renderHeader}
+        ListFooterComponent={renderFooter}
+        ListEmptyComponent={
           <View style={styles.emptyCard}>
             <Text style={styles.emptyText}>
-              No awareness categories match &quot;{searchQuery}&quot;.
+              No scam categories match &quot;{searchQuery}&quot;.
             </Text>
           </View>
-        ) : (
-          <View style={styles.grid}>
-            {filteredCategories.map((item) => (
-              <TouchableOpacity
-                key={item.id}
-                activeOpacity={0.85}
-                onPress={() => handleCategoryPress(item)}
-                style={styles.categoryCard}
-              >
-                <View
-                  style={[
-                    styles.categoryIconBox,
-                    { borderColor: item.accent },
-                  ]}
-                >
-                  <Text style={styles.categoryIcon}>{item.icon}</Text>
-                </View>
-                <Text style={styles.categoryTitle}>{item.title}</Text>
-                <Text style={styles.categorySubtitle}>{item.subtitle}</Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        )}
-
-        {/* Emergency Help Button */}
-        <TouchableOpacity
-          activeOpacity={0.85}
-          onPress={handleEmergencyHelp}
-          style={styles.emergencyBtn}
-        >
-          <Text style={styles.emergencyIcon}>🚨</Text>
-          <View style={styles.emergencyTextWrap}>
-            <Text style={styles.emergencyTitle}>
-              Emergency Help — Report a Scam
-            </Text>
-            <Text style={styles.emergencySubtitle}>
-              Immediate legal steps, helpline 1930 & evidence checklist
-            </Text>
-          </View>
-        </TouchableOpacity>
-      </ScrollView>
+        }
+        contentContainerStyle={styles.listContent}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      />
     </SafeAreaView>
   );
 }
@@ -252,7 +200,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.midnightBlack,
   },
-  scrollContent: {
+  listContent: {
     padding: spacing.md,
     paddingBottom: spacing.xl,
   },
@@ -415,46 +363,6 @@ const styles = StyleSheet.create({
     fontSize: typography.fontSize.sm,
     lineHeight: 20,
   },
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    marginBottom: spacing.md,
-  },
-  categoryCard: {
-    width: '48.5%',
-    backgroundColor: colors.deepNavy,
-    borderRadius: borderRadius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.md,
-    marginBottom: spacing.sm + 4,
-    ...shadows.sm,
-  },
-  categoryIconBox: {
-    width: 40,
-    height: 40,
-    borderRadius: borderRadius.sm,
-    backgroundColor: colors.midnightBlack,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: spacing.sm,
-  },
-  categoryIcon: {
-    fontSize: 20,
-  },
-  categoryTitle: {
-    color: colors.white,
-    fontSize: typography.fontSize.md,
-    fontWeight: typography.fontWeight.semibold,
-    marginBottom: 4,
-  },
-  categorySubtitle: {
-    color: colors.textSecondary,
-    fontSize: typography.fontSize.xs,
-    lineHeight: 16,
-  },
   emptyCard: {
     backgroundColor: colors.deepNavy,
     borderRadius: borderRadius.md,
@@ -476,6 +384,7 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: colors.dangerRed,
     padding: spacing.md,
+    marginTop: spacing.xs,
     ...shadows.md,
   },
   emergencyIcon: {

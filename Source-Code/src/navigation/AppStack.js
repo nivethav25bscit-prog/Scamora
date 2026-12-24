@@ -1,6 +1,7 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from '../screens/HomeScreen';
+import RightsScreen from '../screens/RightsScreen';
 import ScamDetailsScreen from '../screens/ScamDetailsScreen';
 import { colors } from '../theme/theme';
 
@@ -28,6 +29,11 @@ export default function AppStack() {
         options={({ route }) => ({
           title: route.params?.category?.title || 'Scam Details',
         })}
+      />
+      <Stack.Screen
+        name="Rights"
+        component={RightsScreen}
+        options={{ title: 'Rights & Responsibilities' }}
       />
     </Stack.Navigator>
   );

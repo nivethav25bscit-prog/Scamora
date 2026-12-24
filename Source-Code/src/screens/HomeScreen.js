@@ -137,6 +137,24 @@ export default function HomeScreen({ navigation }) {
         </Text>
       </View>
 
+      {/* Rights & Responsibilities Shortcut */}
+      <TouchableOpacity
+        activeOpacity={0.85}
+        onPress={() => navigation.navigate('Rights')}
+        style={styles.rightsShortcut}
+      >
+        <Text style={styles.rightsShortcutIcon}>⚖️</Text>
+        <View style={styles.rightsShortcutTextWrap}>
+          <Text style={styles.rightsShortcutTitle}>
+            Rights &amp; Responsibilities
+          </Text>
+          <Text style={styles.rightsShortcutSubtitle}>
+            Digital safety rights, privacy habits &amp; scam response steps
+          </Text>
+        </View>
+        <Text style={styles.rightsChevron}>›</Text>
+      </TouchableOpacity>
+
       {/* Category List Heading */}
       <View style={styles.sectionHeaderRow}>
         <Text style={styles.sectionTitle}>Scam Categories</Text>
@@ -362,6 +380,39 @@ const styles = StyleSheet.create({
     color: colors.white,
     fontSize: typography.fontSize.sm,
     lineHeight: 20,
+  },
+  rightsShortcut: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0, 201, 139, 0.12)',
+    borderRadius: borderRadius.lg,
+    borderWidth: 1,
+    borderColor: colors.emeraldGreen,
+    padding: spacing.md,
+    marginBottom: spacing.lg,
+  },
+  rightsShortcutIcon: {
+    fontSize: 22,
+    marginRight: spacing.md,
+  },
+  rightsShortcutTextWrap: {
+    flex: 1,
+  },
+  rightsShortcutTitle: {
+    color: colors.emeraldGreen,
+    fontSize: typography.fontSize.md,
+    fontWeight: typography.fontWeight.bold,
+    marginBottom: 2,
+  },
+  rightsShortcutSubtitle: {
+    color: colors.textSecondary,
+    fontSize: typography.fontSize.xs,
+  },
+  rightsChevron: {
+    color: colors.emeraldGreen,
+    fontSize: 24,
+    fontWeight: typography.fontWeight.bold,
+    paddingLeft: spacing.sm,
   },
   emptyCard: {
     backgroundColor: colors.deepNavy,

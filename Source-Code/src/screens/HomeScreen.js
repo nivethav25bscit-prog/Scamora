@@ -1,15 +1,20 @@
 import React from 'react';
 import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import ScamoraButton from '../components/ScamoraButton';
+import { useAuth } from '../context/AuthContext';
 import { borderRadius, colors, spacing, typography } from '../theme/theme';
 
-export default function HomeScreen({ onLogout }) {
+export default function HomeScreen() {
+  const { user, logout } = useAuth();
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
         <View style={styles.card}>
           <Text style={styles.eyebrow}>SCAMORA AWARENESS HUB</Text>
-          <Text style={styles.title}>You&apos;re Signed In</Text>
+          <Text style={styles.title}>
+            Welcome{user?.name ? `, ${user.name}` : ''}
+          </Text>
           <Text style={styles.body}>
             Explore legal definitions, your consumer rights, scam examples, and
             quick-reference guides.
@@ -19,7 +24,7 @@ export default function HomeScreen({ onLogout }) {
         <ScamoraButton
           title="Sign Out"
           variant="secondary"
-          onPress={onLogout}
+          onPress={logout}
         />
       </View>
     </SafeAreaView>

@@ -5,7 +5,7 @@ import { colors } from '../theme/theme';
 
 const Stack = createNativeStackNavigator();
 
-export default function AppStack({ onLogout }) {
+export default function AppStack() {
   return (
     <Stack.Navigator
       initialRouteName="Home"
@@ -16,9 +16,11 @@ export default function AppStack({ onLogout }) {
         contentStyle: { backgroundColor: colors.midnightBlack },
       }}
     >
-      <Stack.Screen name="Home" options={{ title: 'SCAMORA' }}>
-        {(props) => <HomeScreen {...props} onLogout={onLogout} />}
-      </Stack.Screen>
+      <Stack.Screen
+        name="Home"
+        component={HomeScreen}
+        options={{ title: 'SCAMORA' }}
+      />
     </Stack.Navigator>
   );
 }

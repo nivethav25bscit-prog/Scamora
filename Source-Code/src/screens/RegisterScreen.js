@@ -12,18 +12,22 @@ import {
 } from 'react-native';
 import ScamoraButton from '../components/ScamoraButton';
 import ScamoraInput from '../components/ScamoraInput';
+import { useAuth } from '../context/AuthContext';
 import { borderRadius, colors, shadows, spacing, typography } from '../theme/theme';
 import { validateRegisterForm } from '../utils/validation';
 
-export default function RegisterScreen({ navigation, onRegisterSuccess }) {
+export default function RegisterScreen({ navigation }) {
+  const { register } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [errors, setErrors] = useState({});
+  const [authError, setAuthError] = useState('');
 
-  const handleRegister = () => {
+  const handleRegister = async () => {
+    setAuthError('');
     const { isValid, errors: nextErrors } = validateRegisterForm({
       name,
       email,
@@ -34,7 +38,10 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }) {
     setErrors(nextErrors);
 
     if (isValid) {
-      onRegisterSuccess?.({ name: name.trim(), email: email.trim() });
+      const result = await register({ name, email, password });
+      if (!result.success) {
+        setAuthError(result.error);
+      }
     }
   };
 
@@ -122,6 +129,12 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }) {
             </View>
             {errors.terms ? (
               <Text style={styles.termsError}>{errors.terms}</Text>
+            ) : null}
+
+            {authError ? (
+              <View style={styles.authErrorBox}>
+                <Text style={styles.authErrorText}>{authError}</Text>
+              </View>
             ) : null}
 
             <ScamoraButton
@@ -234,6 +247,18 @@ const styles = StyleSheet.create({
   },
   submitBtn: {
     marginTop: spacing.md,
+  },
+  authErrorBox: {
+    backgroundColor: 'rgba(255, 100, 124, 0.14)',
+    borderWidth: 1,
+    borderColor: colors.dangerRed,
+    borderRadius: borderRadius.sm,
+    padding: spacing.sm,
+    marginTop: spacing.sm,
+  },
+  authErrorText: {
+    color: colors.dangerRed,
+    fontSize: typography.fontSize.sm,
   },
   footerRow: {
     flexDirection: 'row',

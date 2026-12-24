@@ -12,16 +12,20 @@ import {
 } from 'react-native';
 import ScamoraButton from '../components/ScamoraButton';
 import ScamoraInput from '../components/ScamoraInput';
+import { useAuth } from '../context/AuthContext';
 import { borderRadius, colors, shadows, spacing, typography } from '../theme/theme';
 import { validateLoginForm } from '../utils/validation';
 
-export default function LoginScreen({ navigation, onLoginSuccess }) {
+export default function LoginScreen({ navigation }) {
+  const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
   const [errors, setErrors] = useState({});
+  const [authError, setAuthError] = useState('');
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
+    setAuthError('');
     const { isValid, errors: nextErrors } = validateLoginForm({
       email,
       password,
@@ -29,7 +33,10 @@ export default function LoginScreen({ navigation, onLoginSuccess }) {
     setErrors(nextErrors);
 
     if (isValid) {
-      onLoginSuccess?.({ email: email.trim(), rememberMe });
+      const result = await login({ email, password, rememberMe });
+      if (!result.success) {
+        setAuthError(result.error);
+      }
     }
   };
 
@@ -101,6 +108,12 @@ export default function LoginScreen({ navigation, onLoginSuccess }) {
                 <Text style={styles.forgotText}>Forgot Password?</Text>
               </TouchableOpacity>
             </View>
+
+            {authError ? (
+              <View style={styles.authErrorBox}>
+                <Text style={styles.authErrorText}>{authError}</Text>
+              </View>
+            ) : null}
 
             <ScamoraButton
               title="Login"
@@ -210,6 +223,18 @@ const styles = StyleSheet.create({
   },
   submitBtn: {
     marginTop: spacing.xs,
+  },
+  authErrorBox: {
+    backgroundColor: 'rgba(255, 100, 124, 0.14)',
+    borderWidth: 1,
+    borderColor: colors.dangerRed,
+    borderRadius: borderRadius.sm,
+    padding: spacing.sm,
+    marginBottom: spacing.md,
+  },
+  authErrorText: {
+    color: colors.dangerRed,
+    fontSize: typography.fontSize.sm,
   },
   footerRow: {
     flexDirection: 'row',

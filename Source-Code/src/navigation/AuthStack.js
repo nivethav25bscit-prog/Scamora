@@ -7,7 +7,7 @@ import { colors } from '../theme/theme';
 
 const Stack = createNativeStackNavigator();
 
-export default function AuthStack({ onAuthSuccess }) {
+export default function AuthStack() {
   return (
     <Stack.Navigator
       initialRouteName="Welcome"
@@ -23,14 +23,16 @@ export default function AuthStack({ onAuthSuccess }) {
         component={WelcomeScreen}
         options={{ headerShown: false }}
       />
-      <Stack.Screen name="Login" options={{ title: '' }}>
-        {(props) => <LoginScreen {...props} onLoginSuccess={onAuthSuccess} />}
-      </Stack.Screen>
-      <Stack.Screen name="Register" options={{ title: '' }}>
-        {(props) => (
-          <RegisterScreen {...props} onRegisterSuccess={onAuthSuccess} />
-        )}
-      </Stack.Screen>
+      <Stack.Screen
+        name="Login"
+        component={LoginScreen}
+        options={{ title: '' }}
+      />
+      <Stack.Screen
+        name="Register"
+        component={RegisterScreen}
+        options={{ title: '' }}
+      />
     </Stack.Navigator>
   );
 }

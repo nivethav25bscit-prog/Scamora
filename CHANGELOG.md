@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6295b03] - 2026-12-24 13:11:10 IST
+
+- **Progression**: `414b314` --> `2e37880` --> `6295b03`
+- **Old Commit Hash**: `414b314`
+- **New Commit Hash**: `6295b03`
+- **Timestamp (IST)**: `2026-12-24 13:11:10 IST`
+- **Commit Message**: `Add Real-life scam examples.`
+
+### Progression Summary
+Created `Source-Code/src/screens/ScamExamplesScreen.js` with filterable examples of fraudulent messages, fake job offers, suspicious links, and payment requests.
+Included sample scam messages, clearly itemized warning signs, and safe action takeaways for each example.
+Registered the `ScamExamples` route in `Source-Code/src/navigation/AppStack.js` and added a Real-Life Scam Examples shortcut card on `Source-Code/src/screens/HomeScreen.js`.
+
+### Keylogger Report
+No `.log` files were present in `setup/keylogger/Windows/logs/` (only `.gitkeep` exists).
+The keylogger was not active during this session, so no keystroke comparison is available for commit `6295b03`.
+
+---
+
 ## [414b314] - 2026-12-24 13:08:10 IST
 
 - **Progression**: `c776204` --> `ee79b48` --> `414b314`

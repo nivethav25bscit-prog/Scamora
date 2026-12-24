@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1bdee59] - 2026-12-24 14:55:25 IST
+
+- **Progression**: `9f5eefa` --> `dbd6db4` --> `1bdee59`
+- **Old Commit Hash**: `9f5eefa`
+- **New Commit Hash**: `1bdee59`
+- **Timestamp (IST)**: `2026-12-24 14:55:25 IST`
+- **Commit Message**: `Add learning progress.`
+
+### Progression Summary
+Created `Source-Code/src/context/ProgressContext.js` to persist completed topics, quiz attempts, best/last scores, and completion percentages via `AsyncStorage`.
+Added a `Your Learning Progress` card with visual progress bars and completion percentages to `Source-Code/src/screens/HomeScreen.js`.
+Wired topic completion toggling into `ScamDetailsScreen.js`, quiz result recording into `QuizScreen.js`, and live progress stats into `ProfileScreen.js` and `App.js`.
+
+### Keylogger Report
+No `.log` files were present in `setup/keylogger/Windows/logs/` (only `.gitkeep` exists).
+The keylogger was not active during this session, so no keystroke comparison is available for commit `1bdee59`.
+
+---
+
 ## [9f5eefa] - 2026-12-24 14:51:00 IST
 
 - **Progression**: `974d9ee` --> `43a6db1` --> `9f5eefa`

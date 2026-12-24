@@ -174,7 +174,7 @@ export default function HomeScreen({ navigation }) {
           <ScamCategoryCard
             category={item}
             onPress={(selected) =>
-              navigation.navigate('ScamDetail', { category: selected })
+              navigation.navigate('ScamDetails', { category: selected })
             }
           />
         )}

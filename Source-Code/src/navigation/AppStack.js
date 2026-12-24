@@ -1,7 +1,7 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from '../screens/HomeScreen';
-import ScamDetailScreen from '../screens/ScamDetailScreen';
+import ScamDetailsScreen from '../screens/ScamDetailsScreen';
 import { colors } from '../theme/theme';
 
 const Stack = createNativeStackNavigator();
@@ -23,8 +23,8 @@ export default function AppStack() {
         options={{ title: 'SCAMORA' }}
       />
       <Stack.Screen
-        name="ScamDetail"
-        component={ScamDetailScreen}
+        name="ScamDetails"
+        component={ScamDetailsScreen}
         options={({ route }) => ({
           title: route.params?.category?.title || 'Scam Details',
         })}

@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6155ed0] - 2026-12-24 12:46:35 IST
+
+- **Progression**: `36d9628` --> `576486f` --> `6155ed0`
+- **Old Commit Hash**: `36d9628`
+- **New Commit Hash**: `6155ed0`
+- **Timestamp (IST)**: `2026-12-24 12:46:35 IST`
+- **Commit Message**: `Add persistant login.`
+
+### Progression Summary
+Created `Source-Code/src/screens/LoadingScreen.js` with the Scamora shield emblem, wordmark, and neon cyan indicator while restoring the user session.
+Updated `Source-Code/src/navigation/RootNavigator.js` to display `LoadingScreen` during startup and route automatically to `AppStack` or `AuthStack`.
+Enhanced `Source-Code/src/context/AuthContext.js` to validate the saved `@scamora_session` payload on startup.
+
+### Keylogger Report
+No `.log` files were present in `setup/keylogger/Windows/logs/` (only `.gitkeep` exists).
+The keylogger was not active during this session, so no keystroke comparison is available for commit `6155ed0`.
+
+---
+
 ## [36d9628] - 2026-12-24 12:43:20 IST
 
 - **Progression**: `e4ffb96` --> `1283ccb` --> `36d9628`

@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ddb6998] - 2026-12-24 12:53:00 IST
+
+- **Progression**: `cb404aa` --> `ec95e28` --> `ddb6998`
+- **Old Commit Hash**: `cb404aa`
+- **New Commit Hash**: `ddb6998`
+- **Timestamp (IST)**: `2026-12-24 12:53:00 IST`
+- **Commit Message**: `Add scam categories.`
+
+### Progression Summary
+Created `Source-Code/src/data/scamCategories.js` containing structured scam awareness data for Online Shopping, UPI, Phishing, Job, Investment, Lottery, Social Media, Banking, and Identity Theft scams.
+Included titles, descriptions, icons, warning levels (`Critical`, `High`, `Moderate`), theme warning colors, examples, and legal tips for each category.
+
+### Keylogger Report
+No `.log` files were present in `setup/keylogger/Windows/logs/` (only `.gitkeep` exists).
+The keylogger was not active during this session, so no keystroke comparison is available for commit `ddb6998`.
+
+---
+
 ## [cb404aa] - 2026-12-24 12:49:45 IST
 
 - **Progression**: `6155ed0` --> `1974f15` --> `cb404aa`

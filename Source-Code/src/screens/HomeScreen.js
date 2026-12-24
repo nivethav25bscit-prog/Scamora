@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import ScamCategoryCard from '../components/ScamCategoryCard';
 import { useAuth } from '../context/AuthContext';
+import { useBookmarks } from '../context/BookmarksContext';
 import scamCategories from '../data/scamCategories';
 import { borderRadius, colors, shadows, spacing, typography } from '../theme/theme';
 
@@ -36,8 +37,11 @@ const AWARENESS_STATS = [
 
 export default function HomeScreen({ navigation }) {
   const { user, logout } = useAuth();
+  const { bookmarks, isBookmarked, toggleBookmark } = useBookmarks();
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
+
+  const dailyTipSaved = isBookmarked('tip-daily-otp');
 
   const filteredCategories = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -122,7 +126,22 @@ export default function HomeScreen({ navigation }) {
       <View style={styles.tipCard}>
         <View style={styles.tipHeader}>
           <Text style={styles.tipBadge}>DAILY SAFETY TIP</Text>
-          <Text style={styles.tipIcon}>⚡</Text>
+          <TouchableOpacity
+            onPress={() =>
+              toggleBookmark({
+                id: 'tip-daily-otp',
+                type: 'tip',
+                icon: '⚡',
+                title: 'Never Share OTPs, PINs, or Screen-Sharing Codes',
+                description:
+                  'Never share OTPs, banking PINs, or screen-sharing codes—even with callers claiming to be bank staff, police, or government officials.',
+              })
+            }
+          >
+            <Text style={styles.tipSaveText}>
+              {dailyTipSaved ? '★ Saved' : '☆ Save Tip'}
+            </Text>
+          </TouchableOpacity>
         </View>
         <Text style={styles.tipBody}>
           Never share OTPs, banking PINs, or screen-sharing codes—even with
@@ -216,6 +235,24 @@ export default function HomeScreen({ navigation }) {
           </Text>
         </View>
         <Text style={styles.resourcesChevron}>›</Text>
+      </TouchableOpacity>
+
+      {/* Bookmarks Shortcut */}
+      <TouchableOpacity
+        activeOpacity={0.85}
+        onPress={() => navigation.navigate('Bookmarks')}
+        style={styles.bookmarksShortcut}
+      >
+        <Text style={styles.rightsShortcutIcon}>🔖</Text>
+        <View style={styles.rightsShortcutTextWrap}>
+          <Text style={styles.bookmarksShortcutTitle}>
+            Saved Bookmarks ({bookmarks.length})
+          </Text>
+          <Text style={styles.rightsShortcutSubtitle}>
+            Access your bookmarked scam categories, safety tips &amp; guides
+          </Text>
+        </View>
+        <Text style={styles.bookmarksChevron}>›</Text>
       </TouchableOpacity>
 
       {/* Category List Heading */}
@@ -439,6 +476,11 @@ const styles = StyleSheet.create({
   tipIcon: {
     fontSize: 16,
   },
+  tipSaveText: {
+    color: colors.warningYellow,
+    fontSize: typography.fontSize.xs,
+    fontWeight: typography.fontWeight.bold,
+  },
   tipBody: {
     color: colors.white,
     fontSize: typography.fontSize.sm,
@@ -561,6 +603,28 @@ const styles = StyleSheet.create({
   },
   resourcesChevron: {
     color: colors.skyBlue,
+    fontSize: 24,
+    fontWeight: typography.fontWeight.bold,
+    paddingLeft: spacing.sm,
+  },
+  bookmarksShortcut: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 213, 79, 0.08)',
+    borderRadius: borderRadius.lg,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 213, 79, 0.45)',
+    padding: spacing.md,
+    marginBottom: spacing.lg,
+  },
+  bookmarksShortcutTitle: {
+    color: colors.warningYellow,
+    fontSize: typography.fontSize.md,
+    fontWeight: typography.fontWeight.bold,
+    marginBottom: 2,
+  },
+  bookmarksChevron: {
+    color: colors.warningYellow,
     fontSize: 24,
     fontWeight: typography.fontWeight.bold,
     paddingLeft: spacing.sm,

@@ -1,5 +1,13 @@
 import React from 'react';
-import { SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import { useBookmarks } from '../context/BookmarksContext';
 import { borderRadius, colors, shadows, spacing, typography } from '../theme/theme';
 
 const DIGITAL_RIGHTS = [
@@ -57,6 +65,9 @@ function SectionBlock({ badge, title, accentColor, items, numbered = false }) {
 }
 
 export default function RightsScreen() {
+  const { isBookmarked, toggleBookmark } = useBookmarks();
+  const saved = isBookmarked('article-rights-guide');
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView
@@ -64,7 +75,26 @@ export default function RightsScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.heroCard}>
-          <Text style={styles.heroEyebrow}>LEGAL & DIGITAL AWARENESS</Text>
+          <View style={styles.heroTopRow}>
+            <Text style={styles.heroEyebrow}>LEGAL &amp; DIGITAL AWARENESS</Text>
+            <TouchableOpacity
+              onPress={() =>
+                toggleBookmark({
+                  id: 'article-rights-guide',
+                  type: 'article',
+                  route: 'Rights',
+                  icon: '⚖️',
+                  title: 'Digital Safety Rights & Responsibilities',
+                  description:
+                    'Basic digital safety rights, privacy responsibilities, safe online practices, and steps when encountering scams.',
+                })
+              }
+            >
+              <Text style={styles.saveLink}>
+                {saved ? '★ Bookmarked' : '☆ Save Guide'}
+              </Text>
+            </TouchableOpacity>
+          </View>
           <Text style={styles.heroTitle}>Rights & Responsibilities</Text>
           <Text style={styles.heroSubtitle}>
             Simple, practical rules to protect your digital safety, understand
@@ -128,7 +158,17 @@ const styles = StyleSheet.create({
     fontSize: typography.fontSize.xs,
     fontWeight: typography.fontWeight.bold,
     letterSpacing: 1.3,
+  },
+  heroTopRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginBottom: spacing.xs,
+  },
+  saveLink: {
+    color: colors.warningYellow,
+    fontSize: typography.fontSize.xs,
+    fontWeight: typography.fontWeight.bold,
   },
   heroTitle: {
     color: colors.white,

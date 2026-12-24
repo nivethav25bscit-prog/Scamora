@@ -1,5 +1,6 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import BookmarksScreen from '../screens/BookmarksScreen';
 import EmergencyScreen from '../screens/EmergencyScreen';
 import HomeScreen from '../screens/HomeScreen';
 import MessageCheckerScreen from '../screens/MessageCheckerScreen';
@@ -64,6 +65,11 @@ export default function AppStack() {
         name="Resources"
         component={ResourcesScreen}
         options={{ title: 'Safety Resources' }}
+      />
+      <Stack.Screen
+        name="Bookmarks"
+        component={BookmarksScreen}
+        options={{ title: 'Bookmarks' }}
       />
     </Stack.Navigator>
   );

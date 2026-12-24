@@ -1,9 +1,24 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useBookmarks } from '../context/BookmarksContext';
 import { borderRadius, colors, shadows, spacing, typography } from '../theme/theme';
 
 export default function ScamCategoryCard({ category, onPress }) {
+  const { isBookmarked, toggleBookmark } = useBookmarks();
   const accentColor = category.warningColor || colors.neonCyan;
+  const bookmarkId = `cat-${category.id}`;
+  const saved = isBookmarked(bookmarkId);
+
+  const handleToggleBookmark = () => {
+    toggleBookmark({
+      id: bookmarkId,
+      type: 'category',
+      categoryId: category.id,
+      icon: category.icon,
+      title: category.title,
+      description: category.description,
+    });
+  };
 
   return (
     <TouchableOpacity
@@ -38,6 +53,15 @@ export default function ScamCategoryCard({ category, onPress }) {
           </View>
         </View>
 
+        <TouchableOpacity
+          onPress={handleToggleBookmark}
+          style={styles.bookmarkBtn}
+          accessibilityLabel={saved ? 'Remove bookmark' : 'Save bookmark'}
+        >
+          <Text style={[styles.bookmarkIcon, saved && styles.bookmarkSaved]}>
+            {saved ? '★' : '☆'}
+          </Text>
+        </TouchableOpacity>
         <Text style={styles.chevron}>›</Text>
       </View>
 
@@ -112,7 +136,18 @@ const styles = StyleSheet.create({
     color: colors.skyBlue,
     fontSize: 24,
     fontWeight: typography.fontWeight.bold,
-    paddingLeft: spacing.sm,
+    paddingLeft: spacing.xs,
+  },
+  bookmarkBtn: {
+    padding: 4,
+    marginLeft: spacing.xs,
+  },
+  bookmarkIcon: {
+    color: colors.textMuted,
+    fontSize: 20,
+  },
+  bookmarkSaved: {
+    color: colors.warningYellow,
   },
   description: {
     color: colors.textSecondary,

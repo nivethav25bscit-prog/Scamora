@@ -1,5 +1,13 @@
 import React from 'react';
-import { SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import { useBookmarks } from '../context/BookmarksContext';
 import scamCategories from '../data/scamCategories';
 import { borderRadius, colors, shadows, spacing, typography } from '../theme/theme';
 
@@ -42,7 +50,10 @@ export default function ScamDetailsScreen({ route }) {
     );
   }
 
+  const { isBookmarked, toggleBookmark } = useBookmarks();
   const accentColor = category.warningColor || colors.neonCyan;
+  const bookmarkId = `cat-${category.id}`;
+  const saved = isBookmarked(bookmarkId);
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -63,6 +74,26 @@ export default function ScamDetailsScreen({ route }) {
             </Text>
           </View>
           <Text style={styles.description}>{category.description}</Text>
+
+          <TouchableOpacity
+            onPress={() =>
+              toggleBookmark({
+                id: bookmarkId,
+                type: 'category',
+                categoryId: category.id,
+                icon: category.icon,
+                title: category.title,
+                description: category.description,
+              })
+            }
+            style={[styles.bookmarkBtn, saved && styles.bookmarkBtnSaved]}
+          >
+            <Text
+              style={[styles.bookmarkBtnText, saved && styles.bookmarkBtnTextSaved]}
+            >
+              {saved ? '★ Bookmarked' : '☆ Bookmark Category'}
+            </Text>
+          </TouchableOpacity>
         </View>
 
         {/* Meaning */}
@@ -208,6 +239,26 @@ const styles = StyleSheet.create({
     fontSize: typography.fontSize.sm,
     lineHeight: 20,
     textAlign: 'center',
+  },
+  bookmarkBtn: {
+    marginTop: spacing.md,
+    borderRadius: borderRadius.pill,
+    borderWidth: 1,
+    borderColor: colors.electricBlue,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 7,
+  },
+  bookmarkBtnSaved: {
+    borderColor: colors.warningYellow,
+    backgroundColor: 'rgba(255, 213, 79, 0.14)',
+  },
+  bookmarkBtnText: {
+    color: colors.skyBlue,
+    fontSize: typography.fontSize.xs,
+    fontWeight: typography.fontWeight.semibold,
+  },
+  bookmarkBtnTextSaved: {
+    color: colors.warningYellow,
   },
   sectionCard: {
     backgroundColor: colors.deepNavy,

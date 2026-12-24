@@ -9,6 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { useBookmarks } from '../context/BookmarksContext';
 import { borderRadius, colors, shadows, spacing, typography } from '../theme/theme';
 
 const REPORTING_PORTALS = [
@@ -100,6 +101,9 @@ function ResourceLinkCard({ item }) {
 }
 
 export default function ResourcesScreen() {
+  const { isBookmarked, toggleBookmark } = useBookmarks();
+  const saved = isBookmarked('article-safety-resources');
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView
@@ -108,7 +112,26 @@ export default function ResourcesScreen() {
       >
         {/* Header */}
         <View style={styles.heroCard}>
-          <Text style={styles.heroEyebrow}>CONCISE REFERENCE</Text>
+          <View style={styles.heroTopRow}>
+            <Text style={styles.heroEyebrow}>CONCISE REFERENCE</Text>
+            <TouchableOpacity
+              onPress={() =>
+                toggleBookmark({
+                  id: 'article-safety-resources',
+                  type: 'article',
+                  route: 'Resources',
+                  icon: '📘',
+                  title: 'Trusted Safety Resources & Portals',
+                  description:
+                    'Verified reporting portals (1930, cybercrime.gov.in), cybersecurity advisories, and everyday safety guidelines.',
+                })
+              }
+            >
+              <Text style={styles.saveLink}>
+                {saved ? '★ Bookmarked' : '☆ Save Guide'}
+              </Text>
+            </TouchableOpacity>
+          </View>
           <Text style={styles.heroTitle}>Trusted Safety Resources</Text>
           <Text style={styles.heroSubtitle}>
             Verified reporting portals, official cybersecurity advisories, and
@@ -171,7 +194,17 @@ const styles = StyleSheet.create({
     fontSize: typography.fontSize.xs,
     fontWeight: typography.fontWeight.bold,
     letterSpacing: 1.3,
+  },
+  heroTopRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginBottom: spacing.xs,
+  },
+  saveLink: {
+    color: colors.warningYellow,
+    fontSize: typography.fontSize.xs,
+    fontWeight: typography.fontWeight.bold,
   },
   heroTitle: {
     color: colors.white,

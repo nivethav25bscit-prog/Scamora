@@ -11,9 +11,11 @@ import {
 import ScamCategoryCard from '../components/ScamCategoryCard';
 import { useAuth } from '../context/AuthContext';
 import { useBookmarks } from '../context/BookmarksContext';
+import { useLanguage } from '../context/LanguageContext';
 import { useProgress } from '../context/ProgressContext';
 import scamCategories from '../data/scamCategories';
 import { borderRadius, colors, shadows, spacing, typography } from '../theme/theme';
+import { searchCategoriesAndResources } from '../utils/search';
 
 const AWARENESS_STATS = [
   {
@@ -39,6 +41,7 @@ const AWARENESS_STATS = [
 export default function HomeScreen({ navigation }) {
   const { user, logout } = useAuth();
   const { bookmarks, isBookmarked, toggleBookmark } = useBookmarks();
+  const { language, setLanguage, t, availableLanguages } = useLanguage();
   const {
     completedCount,
     totalTopics,
@@ -54,16 +57,8 @@ export default function HomeScreen({ navigation }) {
 
   const dailyTipSaved = isBookmarked('tip-daily-otp');
 
-  const filteredCategories = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
-    if (!query) return scamCategories;
-    return scamCategories.filter(
-      (item) =>
-        item.title.toLowerCase().includes(query) ||
-        item.description.toLowerCase().includes(query) ||
-        item.warningLevel.toLowerCase().includes(query)
-    );
-  }, [searchQuery]);
+  const { categories: filteredCategories, resources: matchingResources } =
+    useMemo(() => searchCategoriesAndResources(searchQuery), [searchQuery]);
 
   const handleEmergencyHelp = () => {
     navigation.navigate('Emergency');
@@ -76,14 +71,14 @@ export default function HomeScreen({ navigation }) {
         <View style={styles.headerTextWrap}>
           <View style={styles.statusPill}>
             <View style={styles.statusDot} />
-            <Text style={styles.statusText}>CYBER DEFENSE ACTIVE</Text>
+            <Text style={styles.statusText}>{t('cyberDefenseActive')}</Text>
           </View>
           <Text style={styles.welcomeTitle}>
-            Welcome, {user?.name ? user.name : 'Guardian'}
+            {t('welcomeUser', {
+              name: user?.name ? user.name : t('guardian'),
+            })}
           </Text>
-          <Text style={styles.welcomeSubtitle}>
-            Stay Alert. Stay Safe. Stop Scams.
-          </Text>
+          <Text style={styles.welcomeSubtitle}>{t('tagline')}</Text>
         </View>
 
         <View style={styles.headerActions}>
@@ -92,15 +87,41 @@ export default function HomeScreen({ navigation }) {
             style={styles.profileBtn}
             accessibilityLabel="Open profile"
           >
-            <Text style={styles.profileBtnText}>Profile</Text>
+            <Text style={styles.profileBtnText}>{t('profile')}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={logout}
             style={styles.logoutBtn}
             accessibilityLabel="Sign out"
           >
-            <Text style={styles.logoutText}>Sign Out</Text>
+            <Text style={styles.logoutText}>{t('signOut')}</Text>
           </TouchableOpacity>
+        </View>
+      </View>
+
+      {/* Language Switcher */}
+      <View style={styles.langRow}>
+        <Text style={styles.langRowLabel}>{t('languageLabel')}:</Text>
+        <View style={styles.langChipsWrap}>
+          {availableLanguages.map((lang) => {
+            const active = language === lang.code;
+            return (
+              <TouchableOpacity
+                key={lang.code}
+                onPress={() => setLanguage(lang.code)}
+                style={[styles.langChip, active && styles.langChipActive]}
+              >
+                <Text
+                  style={[
+                    styles.langChipText,
+                    active && styles.langChipTextActive,
+                  ]}
+                >
+                  {lang.label}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
         </View>
       </View>
 
@@ -115,7 +136,7 @@ export default function HomeScreen({ navigation }) {
         <TextInput
           value={searchQuery}
           onChangeText={setSearchQuery}
-          placeholder="Search scam categories, UPI, phishing..."
+          placeholder={t('searchPlaceholder')}
           placeholderTextColor={colors.textMuted}
           onFocus={() => setSearchFocused(true)}
           onBlur={() => setSearchFocused(false)}
@@ -124,10 +145,36 @@ export default function HomeScreen({ navigation }) {
         />
         {searchQuery ? (
           <TouchableOpacity onPress={() => setSearchQuery('')}>
-            <Text style={styles.clearText}>Clear</Text>
+            <Text style={styles.clearText}>{t('clear')}</Text>
           </TouchableOpacity>
         ) : null}
       </View>
+
+      {/* Matching Educational Resources when searching */}
+      {searchQuery.trim().length > 0 && matchingResources.length > 0 ? (
+        <View style={styles.searchResourcesBox}>
+          <Text style={styles.sectionTitle}>
+            {t('matchingResourcesHeading')} ({matchingResources.length})
+          </Text>
+          {matchingResources.map((res) => (
+            <TouchableOpacity
+              key={res.id}
+              activeOpacity={0.85}
+              onPress={() => navigation.navigate(res.route)}
+              style={styles.searchResourceCard}
+            >
+              <Text style={styles.searchResourceIcon}>{res.icon}</Text>
+              <View style={styles.rightsShortcutTextWrap}>
+                <Text style={styles.searchResourceTitle}>{res.title}</Text>
+                <Text style={styles.rightsShortcutSubtitle} numberOfLines={2}>
+                  {res.description}
+                </Text>
+              </View>
+              <Text style={styles.rightsChevron}>›</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      ) : null}
 
       {/* Scam Awareness Statistics */}
       <Text style={styles.sectionTitle}>Scam Awareness Snapshot</Text>
@@ -374,11 +421,13 @@ export default function HomeScreen({ navigation }) {
         ListHeaderComponent={renderHeader}
         ListFooterComponent={renderFooter}
         ListEmptyComponent={
-          <View style={styles.emptyCard}>
-            <Text style={styles.emptyText}>
-              No scam categories match &quot;{searchQuery}&quot;.
-            </Text>
-          </View>
+          matchingResources.length === 0 ? (
+            <View style={styles.emptyCard}>
+              <Text style={styles.emptyText}>
+                {t('noSearchMatches', { query: searchQuery })}
+              </Text>
+            </View>
+          ) : null
         }
         contentContainerStyle={styles.listContent}
         keyboardShouldPersistTaps="handled"
@@ -467,6 +516,65 @@ const styles = StyleSheet.create({
     color: colors.emeraldGreen,
     fontSize: typography.fontSize.xs,
     fontWeight: typography.fontWeight.semibold,
+  },
+  langRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: spacing.md,
+  },
+  langRowLabel: {
+    color: colors.textSecondary,
+    fontSize: typography.fontSize.xs,
+    fontWeight: typography.fontWeight.semibold,
+  },
+  langChipsWrap: {
+    flexDirection: 'row',
+    gap: spacing.xs + 2,
+  },
+  langChip: {
+    backgroundColor: colors.deepNavy,
+    borderRadius: borderRadius.pill,
+    borderWidth: 1,
+    borderColor: colors.border,
+    paddingHorizontal: spacing.sm + 2,
+    paddingVertical: 4,
+  },
+  langChipActive: {
+    backgroundColor: colors.neonCyan,
+    borderColor: colors.neonCyan,
+  },
+  langChipText: {
+    color: colors.textSecondary,
+    fontSize: 11,
+    fontWeight: typography.fontWeight.semibold,
+  },
+  langChipTextActive: {
+    color: colors.midnightBlack,
+    fontWeight: typography.fontWeight.bold,
+  },
+  searchResourcesBox: {
+    marginBottom: spacing.md,
+  },
+  searchResourceCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.deepNavy,
+    borderRadius: borderRadius.md,
+    borderWidth: 1,
+    borderColor: colors.electricBlue,
+    padding: spacing.sm + 4,
+    marginBottom: spacing.sm,
+  },
+  searchResourceIcon: {
+    fontSize: 20,
+    marginRight: spacing.sm + 4,
+  },
+  searchResourceTitle: {
+    color: colors.skyBlue,
+    fontSize: typography.fontSize.sm,
+    fontWeight: typography.fontWeight.bold,
+    marginBottom: 2,
   },
   logoutText: {
     color: colors.neonCyan,

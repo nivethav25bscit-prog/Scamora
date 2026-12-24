@@ -11,6 +11,7 @@ import ScamoraButton from '../components/ScamoraButton';
 import ScamoraInput from '../components/ScamoraInput';
 import { useAuth } from '../context/AuthContext';
 import { useBookmarks } from '../context/BookmarksContext';
+import { useLanguage } from '../context/LanguageContext';
 import { useProgress } from '../context/ProgressContext';
 import { borderRadius, colors, shadows, spacing, typography } from '../theme/theme';
 import { validateEmail, validateName } from '../utils/validation';
@@ -18,6 +19,7 @@ import { validateEmail, validateName } from '../utils/validation';
 export default function ProfileScreen({ navigation }) {
   const { user, updateProfile, logout } = useAuth();
   const { bookmarks } = useBookmarks();
+  const { language, setLanguage, t, availableLanguages } = useLanguage();
   const {
     completedCount,
     totalTopics,
@@ -217,9 +219,36 @@ export default function ProfileScreen({ navigation }) {
           )}
         </View>
 
+        {/* Language Preference */}
+        <View style={styles.sectionCard}>
+          <Text style={styles.sectionTitle}>{t('languageLabel')}</Text>
+          <Text style={styles.langSub}>{t('selectLanguage')}</Text>
+          <View style={styles.langBtnRow}>
+            {availableLanguages.map((lang) => {
+              const active = language === lang.code;
+              return (
+                <TouchableOpacity
+                  key={lang.code}
+                  onPress={() => setLanguage(lang.code)}
+                  style={[styles.langBtn, active && styles.langBtnActive]}
+                >
+                  <Text
+                    style={[
+                      styles.langBtnText,
+                      active && styles.langBtnTextActive,
+                    ]}
+                  >
+                    {lang.label}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        </View>
+
         {/* Logout */}
         <ScamoraButton
-          title="Logout"
+          title={t('logout')}
           variant="secondary"
           onPress={logout}
           style={styles.logoutBtn}
@@ -406,5 +435,37 @@ const styles = StyleSheet.create({
   },
   logoutBtn: {
     marginTop: spacing.xs,
+  },
+  langSub: {
+    color: colors.textSecondary,
+    fontSize: typography.fontSize.xs,
+    marginTop: 2,
+    marginBottom: spacing.sm,
+  },
+  langBtnRow: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+  },
+  langBtn: {
+    flex: 1,
+    backgroundColor: colors.midnightBlack,
+    borderRadius: borderRadius.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    paddingVertical: 10,
+    alignItems: 'center',
+  },
+  langBtnActive: {
+    backgroundColor: colors.neonCyan,
+    borderColor: colors.neonCyan,
+  },
+  langBtnText: {
+    color: colors.textSecondary,
+    fontSize: typography.fontSize.xs,
+    fontWeight: typography.fontWeight.semibold,
+  },
+  langBtnTextActive: {
+    color: colors.midnightBlack,
+    fontWeight: typography.fontWeight.bold,
   },
 });

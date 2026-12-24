@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native';
 import { useBookmarks } from '../context/BookmarksContext';
+import { useProgress } from '../context/ProgressContext';
 import scamCategories from '../data/scamCategories';
 import { borderRadius, colors, shadows, spacing, typography } from '../theme/theme';
 
@@ -51,9 +52,11 @@ export default function ScamDetailsScreen({ route }) {
   }
 
   const { isBookmarked, toggleBookmark } = useBookmarks();
+  const { isTopicCompleted, toggleTopicCompleted } = useProgress();
   const accentColor = category.warningColor || colors.neonCyan;
   const bookmarkId = `cat-${category.id}`;
   const saved = isBookmarked(bookmarkId);
+  const completed = isTopicCompleted(category.id);
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -75,25 +78,44 @@ export default function ScamDetailsScreen({ route }) {
           </View>
           <Text style={styles.description}>{category.description}</Text>
 
-          <TouchableOpacity
-            onPress={() =>
-              toggleBookmark({
-                id: bookmarkId,
-                type: 'category',
-                categoryId: category.id,
-                icon: category.icon,
-                title: category.title,
-                description: category.description,
-              })
-            }
-            style={[styles.bookmarkBtn, saved && styles.bookmarkBtnSaved]}
-          >
-            <Text
-              style={[styles.bookmarkBtnText, saved && styles.bookmarkBtnTextSaved]}
+          <View style={styles.heroActionsRow}>
+            <TouchableOpacity
+              onPress={() =>
+                toggleBookmark({
+                  id: bookmarkId,
+                  type: 'category',
+                  categoryId: category.id,
+                  icon: category.icon,
+                  title: category.title,
+                  description: category.description,
+                })
+              }
+              style={[styles.bookmarkBtn, saved && styles.bookmarkBtnSaved]}
             >
-              {saved ? '★ Bookmarked' : '☆ Bookmark Category'}
-            </Text>
-          </TouchableOpacity>
+              <Text
+                style={[
+                  styles.bookmarkBtnText,
+                  saved && styles.bookmarkBtnTextSaved,
+                ]}
+              >
+                {saved ? '★ Bookmarked' : '☆ Bookmark'}
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              onPress={() => toggleTopicCompleted(category.id)}
+              style={[styles.completeBtn, completed && styles.completeBtnDone]}
+            >
+              <Text
+                style={[
+                  styles.completeBtnText,
+                  completed && styles.completeBtnTextDone,
+                ]}
+              >
+                {completed ? '✓ Completed' : 'Mark Completed'}
+              </Text>
+            </TouchableOpacity>
+          </View>
         </View>
 
         {/* Meaning */}
@@ -240,8 +262,14 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     textAlign: 'center',
   },
-  bookmarkBtn: {
+  heroActionsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: spacing.sm,
     marginTop: spacing.md,
+  },
+  bookmarkBtn: {
     borderRadius: borderRadius.pill,
     borderWidth: 1,
     borderColor: colors.electricBlue,
@@ -259,6 +287,25 @@ const styles = StyleSheet.create({
   },
   bookmarkBtnTextSaved: {
     color: colors.warningYellow,
+  },
+  completeBtn: {
+    borderRadius: borderRadius.pill,
+    borderWidth: 1,
+    borderColor: colors.neonCyan,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 7,
+  },
+  completeBtnDone: {
+    borderColor: colors.emeraldGreen,
+    backgroundColor: 'rgba(0, 201, 139, 0.16)',
+  },
+  completeBtnText: {
+    color: colors.neonCyan,
+    fontSize: typography.fontSize.xs,
+    fontWeight: typography.fontWeight.semibold,
+  },
+  completeBtnTextDone: {
+    color: colors.emeraldGreen,
   },
   sectionCard: {
     backgroundColor: colors.deepNavy,

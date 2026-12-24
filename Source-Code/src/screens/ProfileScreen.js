@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   SafeAreaView,
   ScrollView,
@@ -12,50 +11,33 @@ import ScamoraButton from '../components/ScamoraButton';
 import ScamoraInput from '../components/ScamoraInput';
 import { useAuth } from '../context/AuthContext';
 import { useBookmarks } from '../context/BookmarksContext';
-import scamCategories from '../data/scamCategories';
+import { useProgress } from '../context/ProgressContext';
 import { borderRadius, colors, shadows, spacing, typography } from '../theme/theme';
 import { validateEmail, validateName } from '../utils/validation';
-
-const QUIZ_STATS_KEY = '@scamora_quiz_stats';
 
 export default function ProfileScreen({ navigation }) {
   const { user, updateProfile, logout } = useAuth();
   const { bookmarks } = useBookmarks();
+  const {
+    completedCount,
+    totalTopics,
+    quizAttempts,
+    bestScore,
+    lastScore,
+    totalQuestions,
+    bestAccuracyPercent,
+  } = useProgress();
 
   const [isEditing, setIsEditing] = useState(false);
   const [name, setName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
   const [errors, setErrors] = useState({});
   const [statusMessage, setStatusMessage] = useState('');
-  const [quizStats, setQuizStats] = useState({
-    attempts: 0,
-    bestScore: 0,
-    lastScore: null,
-    totalQuestions: 20,
-  });
 
   useEffect(() => {
     setName(user?.name || '');
     setEmail(user?.email || '');
   }, [user]);
-
-  useEffect(() => {
-    const loadStats = async () => {
-      try {
-        const raw = await AsyncStorage.getItem(QUIZ_STATS_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          setQuizStats((prev) => ({ ...prev, ...parsed }));
-        }
-      } catch (_err) {
-        // Ignore storage read errors
-      }
-    };
-
-    loadStats();
-    const unsubscribe = navigation?.addListener?.('focus', loadStats);
-    return unsubscribe;
-  }, [navigation]);
 
   const initials = (user?.name || 'G')
     .trim()
@@ -64,9 +46,7 @@ export default function ProfileScreen({ navigation }) {
     .map((part) => part[0]?.toUpperCase() || '')
     .join('');
 
-  const bestAccuracy = quizStats.totalQuestions
-    ? Math.round((quizStats.bestScore / quizStats.totalQuestions) * 100)
-    : 0;
+  const bestAccuracy = bestAccuracyPercent;
 
   const handleSaveProfile = async () => {
     setStatusMessage('');
@@ -161,9 +141,9 @@ export default function ProfileScreen({ navigation }) {
         <View style={styles.statsRow}>
           <View style={styles.statCard}>
             <Text style={[styles.statValue, { color: colors.neonCyan }]}>
-              {scamCategories.length}
+              {completedCount}/{totalTopics}
             </Text>
-            <Text style={styles.statLabel}>Scam Guides</Text>
+            <Text style={styles.statLabel}>Topics Done</Text>
           </View>
           <View style={styles.statCard}>
             <Text style={[styles.statValue, { color: colors.warningYellow }]}>
@@ -173,7 +153,7 @@ export default function ProfileScreen({ navigation }) {
           </View>
           <View style={styles.statCard}>
             <Text style={[styles.statValue, { color: colors.emeraldGreen }]}>
-              {quizStats.attempts}
+              {quizAttempts}
             </Text>
             <Text style={styles.statLabel}>Quizzes Taken</Text>
           </View>
@@ -191,7 +171,7 @@ export default function ProfileScreen({ navigation }) {
             <View style={styles.scoreBlock}>
               <Text style={styles.scoreLabel}>Best Score</Text>
               <Text style={styles.scoreValue}>
-                {quizStats.bestScore} / {quizStats.totalQuestions}
+                {bestScore} / {totalQuestions}
               </Text>
             </View>
             <View style={styles.scoreBlock}>
@@ -201,8 +181,8 @@ export default function ProfileScreen({ navigation }) {
             <View style={styles.scoreBlock}>
               <Text style={styles.scoreLabel}>Last Score</Text>
               <Text style={styles.scoreValue}>
-                {quizStats.lastScore !== null
-                  ? `${quizStats.lastScore} / ${quizStats.totalQuestions}`
+                {lastScore !== null
+                  ? `${lastScore} / ${totalQuestions}`
                   : '—'}
               </Text>
             </View>

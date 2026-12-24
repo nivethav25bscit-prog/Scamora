@@ -11,6 +11,7 @@ import {
 import ScamCategoryCard from '../components/ScamCategoryCard';
 import { useAuth } from '../context/AuthContext';
 import { useBookmarks } from '../context/BookmarksContext';
+import { useProgress } from '../context/ProgressContext';
 import scamCategories from '../data/scamCategories';
 import { borderRadius, colors, shadows, spacing, typography } from '../theme/theme';
 
@@ -38,6 +39,16 @@ const AWARENESS_STATS = [
 export default function HomeScreen({ navigation }) {
   const { user, logout } = useAuth();
   const { bookmarks, isBookmarked, toggleBookmark } = useBookmarks();
+  const {
+    completedCount,
+    totalTopics,
+    quizAttempts,
+    bestScore,
+    totalQuestions,
+    topicCompletionPercent,
+    bestAccuracyPercent,
+    overallProgressPercent,
+  } = useProgress();
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
 
@@ -129,6 +140,61 @@ export default function HomeScreen({ navigation }) {
             <Text style={styles.statLabel}>{stat.label}</Text>
           </View>
         ))}
+      </View>
+
+      {/* Learning Progress Card */}
+      <View style={styles.progressCard}>
+        <View style={styles.progressHeader}>
+          <Text style={styles.progressTitle}>Your Learning Progress</Text>
+          <Text style={styles.progressOverall}>
+            {overallProgressPercent}% Complete
+          </Text>
+        </View>
+
+        <View style={styles.progressRow}>
+          <View style={styles.progressLabelRow}>
+            <Text style={styles.progressMetricLabel}>
+              Topics Completed ({completedCount}/{totalTopics})
+            </Text>
+            <Text style={styles.progressMetricValue}>
+              {topicCompletionPercent}%
+            </Text>
+          </View>
+          <View style={styles.progressTrack}>
+            <View
+              style={[
+                styles.progressFill,
+                {
+                  width: `${topicCompletionPercent}%`,
+                  backgroundColor: colors.neonCyan,
+                },
+              ]}
+            />
+          </View>
+        </View>
+
+        <View style={styles.progressRow}>
+          <View style={styles.progressLabelRow}>
+            <Text style={styles.progressMetricLabel}>
+              Best Quiz Score ({bestScore}/{totalQuestions} • {quizAttempts}{' '}
+              {quizAttempts === 1 ? 'attempt' : 'attempts'})
+            </Text>
+            <Text style={[styles.progressMetricValue, { color: colors.emeraldGreen }]}>
+              {bestAccuracyPercent}%
+            </Text>
+          </View>
+          <View style={styles.progressTrack}>
+            <View
+              style={[
+                styles.progressFill,
+                {
+                  width: `${bestAccuracyPercent}%`,
+                  backgroundColor: colors.emeraldGreen,
+                },
+              ]}
+            />
+          </View>
+        </View>
       </View>
 
       {/* Daily Safety Tip */}
@@ -478,6 +544,59 @@ const styles = StyleSheet.create({
     color: colors.textSecondary,
     fontSize: typography.fontSize.xs,
     textAlign: 'center',
+  },
+  progressCard: {
+    backgroundColor: colors.deepNavy,
+    borderRadius: borderRadius.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: spacing.md,
+    marginBottom: spacing.lg,
+    ...shadows.sm,
+  },
+  progressHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: spacing.md,
+  },
+  progressTitle: {
+    color: colors.white,
+    fontSize: typography.fontSize.md,
+    fontWeight: typography.fontWeight.bold,
+  },
+  progressOverall: {
+    color: colors.neonCyan,
+    fontSize: typography.fontSize.xs,
+    fontWeight: typography.fontWeight.bold,
+  },
+  progressRow: {
+    marginBottom: spacing.sm + 2,
+  },
+  progressLabelRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 5,
+  },
+  progressMetricLabel: {
+    color: colors.textSecondary,
+    fontSize: typography.fontSize.xs,
+  },
+  progressMetricValue: {
+    color: colors.neonCyan,
+    fontSize: typography.fontSize.xs,
+    fontWeight: typography.fontWeight.bold,
+  },
+  progressTrack: {
+    height: 7,
+    backgroundColor: colors.midnightBlack,
+    borderRadius: borderRadius.pill,
+    overflow: 'hidden',
+  },
+  progressFill: {
+    height: '100%',
+    borderRadius: borderRadius.pill,
   },
   tipCard: {
     backgroundColor: 'rgba(6, 27, 43, 0.9)',

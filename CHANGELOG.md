@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1bd7184] - 2026-12-24 13:01:20 IST
+
+- **Progression**: `867272b` --> `45edc97` --> `1bd7184`
+- **Old Commit Hash**: `867272b`
+- **New Commit Hash**: `1bd7184`
+- **Timestamp (IST)**: `2026-12-24 13:01:20 IST`
+- **Commit Message**: `Add rights and responsibilites.`
+
+### Progression Summary
+Created `Source-Code/src/screens/RightsScreen.js` covering basic digital safety rights, privacy responsibilities, safe online practices, and numbered steps to take when encountering a scam.
+Registered the `Rights` route in `Source-Code/src/navigation/AppStack.js` and added a Rights & Responsibilities shortcut card on `Source-Code/src/screens/HomeScreen.js`.
+
+### Keylogger Report
+No `.log` files were present in `setup/keylogger/Windows/logs/` (only `.gitkeep` exists).
+The keylogger was not active during this session, so no keystroke comparison is available for commit `1bd7184`.
+
+---
+
 ## [867272b] - 2026-12-24 12:58:20 IST
 
 - **Progression**: `5f07e7f` --> `e408b2f` --> `867272b`

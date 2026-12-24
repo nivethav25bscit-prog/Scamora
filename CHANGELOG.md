@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [974d9ee] - 2026-12-24 14:47:10 IST
+
+- **Progression**: `c0c066c` --> `7825154` --> `974d9ee`
+- **Old Commit Hash**: `c0c066c`
+- **New Commit Hash**: `974d9ee`
+- **Timestamp (IST)**: `2026-12-24 14:47:10 IST`
+- **Commit Message**: `Implement bookmarks.`
+
+### Progression Summary
+Created `Source-Code/src/context/BookmarksContext.js` to persist bookmarked scam categories, safety tips, and educational articles using `AsyncStorage` (`@scamora_bookmarks`).
+Created `Source-Code/src/screens/BookmarksScreen.js` with category/tip/article filter tabs, tap-to-view navigation, and remove/clear actions.
+Wired bookmark toggles into `ScamCategoryCard.js`, `ScamDetailsScreen.js`, `HomeScreen.js`, `RightsScreen.js`, `ResourcesScreen.js`, `App.js`, and `AppStack.js`.
+
+### Keylogger Report
+No `.log` files were present in `setup/keylogger/Windows/logs/` (only `.gitkeep` exists).
+The keylogger was not active during this session, so no keystroke comparison is available for commit `974d9ee`.
+
+---
+
 ## [c0c066c] - 2026-12-24 14:42:35 IST
 
 - **Progression**: `73a5212` --> `8848ad4` --> `c0c066c`

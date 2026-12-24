@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Scamora",
+    "slug": "scamora",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#05090D",
+    "splash": {
+      "backgroundColor": "#05090D",
+      "resizeMode": "contain"
+    },
+    "android": {
+      "package": "com.scamora.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#05090D"
+      },
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "NOTIFICATIONS"
+      ]
+    },
+    "androidStatusBar": {
+      "barStyle": "light-content",
+      "backgroundColor": "#05090D"
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-notifications"
+    ]
+  }
+}

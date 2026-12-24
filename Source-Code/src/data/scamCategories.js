@@ -1,4 +1,4 @@
-import { colors } from '../theme/theme';
+import { colors } from '../theme/theme.js';
 
 export const WARNING_LEVELS = {
   CRITICAL: 'Critical',

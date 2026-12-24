@@ -1,4 +1,4 @@
-import scamCategories from '../data/scamCategories';
+import scamCategories from '../data/scamCategories.js';
 
 export const EDUCATIONAL_RESOURCES = [
   {

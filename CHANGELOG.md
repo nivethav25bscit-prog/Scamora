@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c0c066c] - 2026-12-24 14:42:35 IST
+
+- **Progression**: `73a5212` --> `8848ad4` --> `c0c066c`
+- **Old Commit Hash**: `73a5212`
+- **New Commit Hash**: `c0c066c`
+- **Timestamp (IST)**: `2026-12-24 14:42:35 IST`
+- **Commit Message**: `Add safety resources`
+
+### Progression Summary
+Created `Source-Code/src/screens/ResourcesScreen.js` organized into Official Reporting Portals, Cybersecurity Awareness Hubs, and Essential Safety Guidelines with tappable links.
+Registered the `Resources` route in `Source-Code/src/navigation/AppStack.js` and added a Trusted Safety Resources shortcut card on `Source-Code/src/screens/HomeScreen.js`.
+
+### Keylogger Report
+No `.log` files were present in `setup/keylogger/Windows/logs/` (only `.gitkeep` exists).
+The keylogger was not active during this session, so no keystroke comparison is available for commit `c0c066c`.
+
+---
+
 ## [73a5212] - 2026-12-24 14:34:00 IST
 
 - **Progression**: `03f29b8` --> `6184be4` --> `73a5212`

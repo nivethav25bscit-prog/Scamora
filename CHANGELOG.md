@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [867272b] - 2026-12-24 12:58:20 IST
+
+- **Progression**: `5f07e7f` --> `e408b2f` --> `867272b`
+- **Old Commit Hash**: `5f07e7f`
+- **New Commit Hash**: `867272b`
+- **Timestamp (IST)**: `2026-12-24 12:58:20 IST`
+- **Commit Message**: `Add scam details.`
+
+### Progression Summary
+Created `Source-Code/src/screens/ScamDetailsScreen.js` dynamically rendering each scam's meaning, how it works, common warning signs, prevention methods, practical example, and legal rights.
+Enriched all 9 categories in `Source-Code/src/data/scamCategories.js` with full structured content for each section.
+Updated `Source-Code/src/navigation/AppStack.js` and `Source-Code/src/screens/HomeScreen.js` to route to `ScamDetails`, and removed the earlier `ScamDetailScreen.js` stub.
+
+### Keylogger Report
+No `.log` files were present in `setup/keylogger/Windows/logs/` (only `.gitkeep` exists).
+The keylogger was not active during this session, so no keystroke comparison is available for commit `867272b`.
+
+---
+
 ## [5f07e7f] - 2026-12-24 12:55:35 IST
 
 - **Progression**: `ddb6998` --> `edf449e` --> `5f07e7f`

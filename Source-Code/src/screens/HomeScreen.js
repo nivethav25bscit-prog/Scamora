@@ -155,6 +155,22 @@ export default function HomeScreen({ navigation }) {
         <Text style={styles.rightsChevron}>›</Text>
       </TouchableOpacity>
 
+      {/* Interactive Quiz Shortcut */}
+      <TouchableOpacity
+        activeOpacity={0.85}
+        onPress={() => navigation.navigate('Quiz')}
+        style={styles.quizShortcut}
+      >
+        <Text style={styles.rightsShortcutIcon}>🧠</Text>
+        <View style={styles.rightsShortcutTextWrap}>
+          <Text style={styles.quizShortcutTitle}>Scam Awareness Quiz</Text>
+          <Text style={styles.rightsShortcutSubtitle}>
+            Test your knowledge across 20 real-world scenarios
+          </Text>
+        </View>
+        <Text style={styles.quizChevron}>›</Text>
+      </TouchableOpacity>
+
       {/* Category List Heading */}
       <View style={styles.sectionHeaderRow}>
         <Text style={styles.sectionTitle}>Scam Categories</Text>
@@ -410,6 +426,28 @@ const styles = StyleSheet.create({
   },
   rightsChevron: {
     color: colors.emeraldGreen,
+    fontSize: 24,
+    fontWeight: typography.fontWeight.bold,
+    paddingLeft: spacing.sm,
+  },
+  quizShortcut: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(25, 217, 242, 0.10)',
+    borderRadius: borderRadius.lg,
+    borderWidth: 1,
+    borderColor: colors.neonCyan,
+    padding: spacing.md,
+    marginBottom: spacing.lg,
+  },
+  quizShortcutTitle: {
+    color: colors.neonCyan,
+    fontSize: typography.fontSize.md,
+    fontWeight: typography.fontWeight.bold,
+    marginBottom: 2,
+  },
+  quizChevron: {
+    color: colors.neonCyan,
     fontSize: 24,
     fontWeight: typography.fontWeight.bold,
     paddingLeft: spacing.sm,

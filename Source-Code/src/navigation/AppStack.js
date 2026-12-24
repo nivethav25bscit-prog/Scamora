@@ -1,6 +1,7 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from '../screens/HomeScreen';
+import QuizScreen from '../screens/QuizScreen';
 import RightsScreen from '../screens/RightsScreen';
 import ScamDetailsScreen from '../screens/ScamDetailsScreen';
 import { colors } from '../theme/theme';
@@ -34,6 +35,11 @@ export default function AppStack() {
         name="Rights"
         component={RightsScreen}
         options={{ title: 'Rights & Responsibilities' }}
+      />
+      <Stack.Screen
+        name="Quiz"
+        component={QuizScreen}
+        options={{ title: 'Awareness Quiz' }}
       />
     </Stack.Navigator>
   );

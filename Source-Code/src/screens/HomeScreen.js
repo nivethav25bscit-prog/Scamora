@@ -189,6 +189,24 @@ export default function HomeScreen({ navigation }) {
         <Text style={styles.examplesChevron}>›</Text>
       </TouchableOpacity>
 
+      {/* Suspicious Message Checker Shortcut */}
+      <TouchableOpacity
+        activeOpacity={0.85}
+        onPress={() => navigation.navigate('MessageChecker')}
+        style={styles.checkerShortcut}
+      >
+        <Text style={styles.rightsShortcutIcon}>🛡️</Text>
+        <View style={styles.rightsShortcutTextWrap}>
+          <Text style={styles.checkerShortcutTitle}>
+            Suspicious Message Checker
+          </Text>
+          <Text style={styles.rightsShortcutSubtitle}>
+            Paste SMS, emails, or links for rule-based risk indicators
+          </Text>
+        </View>
+        <Text style={styles.checkerChevron}>›</Text>
+      </TouchableOpacity>
+
       {/* Category List Heading */}
       <View style={styles.sectionHeaderRow}>
         <Text style={styles.sectionTitle}>Scam Categories</Text>
@@ -488,6 +506,28 @@ const styles = StyleSheet.create({
   },
   examplesChevron: {
     color: colors.warningYellow,
+    fontSize: 24,
+    fontWeight: typography.fontWeight.bold,
+    paddingLeft: spacing.sm,
+  },
+  checkerShortcut: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(8, 123, 194, 0.14)',
+    borderRadius: borderRadius.lg,
+    borderWidth: 1,
+    borderColor: colors.electricBlue,
+    padding: spacing.md,
+    marginBottom: spacing.lg,
+  },
+  checkerShortcutTitle: {
+    color: colors.skyBlue,
+    fontSize: typography.fontSize.md,
+    fontWeight: typography.fontWeight.bold,
+    marginBottom: 2,
+  },
+  checkerChevron: {
+    color: colors.skyBlue,
     fontSize: 24,
     fontWeight: typography.fontWeight.bold,
     paddingLeft: spacing.sm,

@@ -1,6 +1,7 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from '../screens/HomeScreen';
+import MessageCheckerScreen from '../screens/MessageCheckerScreen';
 import QuizScreen from '../screens/QuizScreen';
 import RightsScreen from '../screens/RightsScreen';
 import ScamDetailsScreen from '../screens/ScamDetailsScreen';
@@ -46,6 +47,11 @@ export default function AppStack() {
         name="ScamExamples"
         component={ScamExamplesScreen}
         options={{ title: 'Real-Life Examples' }}
+      />
+      <Stack.Screen
+        name="MessageChecker"
+        component={MessageCheckerScreen}
+        options={{ title: 'Message Checker' }}
       />
     </Stack.Navigator>
   );

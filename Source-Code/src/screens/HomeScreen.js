@@ -200,6 +200,24 @@ export default function HomeScreen({ navigation }) {
         <Text style={styles.checkerChevron}>›</Text>
       </TouchableOpacity>
 
+      {/* Safety Resources Shortcut */}
+      <TouchableOpacity
+        activeOpacity={0.85}
+        onPress={() => navigation.navigate('Resources')}
+        style={styles.resourcesShortcut}
+      >
+        <Text style={styles.rightsShortcutIcon}>📘</Text>
+        <View style={styles.rightsShortcutTextWrap}>
+          <Text style={styles.resourcesShortcutTitle}>
+            Trusted Safety Resources
+          </Text>
+          <Text style={styles.rightsShortcutSubtitle}>
+            Official reporting portals, advisories &amp; quick safety rules
+          </Text>
+        </View>
+        <Text style={styles.resourcesChevron}>›</Text>
+      </TouchableOpacity>
+
       {/* Category List Heading */}
       <View style={styles.sectionHeaderRow}>
         <Text style={styles.sectionTitle}>Scam Categories</Text>
@@ -520,6 +538,28 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   checkerChevron: {
+    color: colors.skyBlue,
+    fontSize: 24,
+    fontWeight: typography.fontWeight.bold,
+    paddingLeft: spacing.sm,
+  },
+  resourcesShortcut: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(6, 27, 43, 0.9)',
+    borderRadius: borderRadius.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: spacing.md,
+    marginBottom: spacing.lg,
+  },
+  resourcesShortcutTitle: {
+    color: colors.white,
+    fontSize: typography.fontSize.md,
+    fontWeight: typography.fontWeight.bold,
+    marginBottom: 2,
+  },
+  resourcesChevron: {
     color: colors.skyBlue,
     fontSize: 24,
     fontWeight: typography.fontWeight.bold,

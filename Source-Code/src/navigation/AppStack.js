@@ -4,6 +4,7 @@ import EmergencyScreen from '../screens/EmergencyScreen';
 import HomeScreen from '../screens/HomeScreen';
 import MessageCheckerScreen from '../screens/MessageCheckerScreen';
 import QuizScreen from '../screens/QuizScreen';
+import ResourcesScreen from '../screens/ResourcesScreen';
 import RightsScreen from '../screens/RightsScreen';
 import ScamDetailsScreen from '../screens/ScamDetailsScreen';
 import ScamExamplesScreen from '../screens/ScamExamplesScreen';
@@ -58,6 +59,11 @@ export default function AppStack() {
         name="Emergency"
         component={EmergencyScreen}
         options={{ title: 'Emergency Assistance' }}
+      />
+      <Stack.Screen
+        name="Resources"
+        component={ResourcesScreen}
+        options={{ title: 'Safety Resources' }}
       />
     </Stack.Navigator>
   );

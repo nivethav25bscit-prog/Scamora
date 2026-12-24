@@ -17,7 +17,12 @@ export function AuthProvider({ children }) {
       try {
         const rawSession = await AsyncStorage.getItem(SESSION_STORAGE_KEY);
         if (rawSession && isMounted) {
-          setUser(JSON.parse(rawSession));
+          const parsed = JSON.parse(rawSession);
+          if (parsed && parsed.id && parsed.email) {
+            setUser(parsed);
+          } else {
+            await AsyncStorage.removeItem(SESSION_STORAGE_KEY);
+          }
         }
       } catch (_err) {
         // Ignore corrupted session and start signed out

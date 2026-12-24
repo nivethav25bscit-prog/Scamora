@@ -75,13 +75,22 @@ export default function HomeScreen({ navigation }) {
           </Text>
         </View>
 
-        <TouchableOpacity
-          onPress={logout}
-          style={styles.logoutBtn}
-          accessibilityLabel="Sign out"
-        >
-          <Text style={styles.logoutText}>Sign Out</Text>
-        </TouchableOpacity>
+        <View style={styles.headerActions}>
+          <TouchableOpacity
+            onPress={() => navigation.navigate('Profile')}
+            style={styles.profileBtn}
+            accessibilityLabel="Open profile"
+          >
+            <Text style={styles.profileBtnText}>Profile</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={logout}
+            style={styles.logoutBtn}
+            accessibilityLabel="Sign out"
+          >
+            <Text style={styles.logoutText}>Sign Out</Text>
+          </TouchableOpacity>
+        </View>
       </View>
 
       {/* Search Bar */}
@@ -374,6 +383,24 @@ const styles = StyleSheet.create({
     borderRadius: borderRadius.sm,
     paddingHorizontal: spacing.sm + 4,
     paddingVertical: spacing.sm,
+  },
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs + 2,
+  },
+  profileBtn: {
+    backgroundColor: 'rgba(0, 201, 139, 0.14)',
+    borderWidth: 1,
+    borderColor: colors.emeraldGreen,
+    borderRadius: borderRadius.sm,
+    paddingHorizontal: spacing.sm + 4,
+    paddingVertical: spacing.sm,
+  },
+  profileBtnText: {
+    color: colors.emeraldGreen,
+    fontSize: typography.fontSize.xs,
+    fontWeight: typography.fontWeight.semibold,
   },
   logoutText: {
     color: colors.neonCyan,

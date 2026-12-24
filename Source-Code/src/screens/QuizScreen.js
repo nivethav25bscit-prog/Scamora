@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   SafeAreaView,
   ScrollView,
@@ -11,6 +12,7 @@ import ScamoraButton from '../components/ScamoraButton';
 import quizQuestions from '../data/quizQuestions';
 import { borderRadius, colors, shadows, spacing, typography } from '../theme/theme';
 
+const QUIZ_STATS_KEY = '@scamora_quiz_stats';
 const OPTION_LABELS = ['A', 'B', 'C', 'D'];
 
 export default function QuizScreen({ navigation }) {
@@ -33,9 +35,27 @@ export default function QuizScreen({ navigation }) {
     }
   };
 
+  const saveQuizResult = async (finalScore) => {
+    try {
+      const raw = await AsyncStorage.getItem(QUIZ_STATS_KEY);
+      const prev = raw ? JSON.parse(raw) : { attempts: 0, bestScore: 0 };
+      const nextStats = {
+        attempts: (prev.attempts || 0) + 1,
+        bestScore: Math.max(prev.bestScore || 0, finalScore),
+        lastScore: finalScore,
+        totalQuestions,
+        updatedAt: new Date().toISOString(),
+      };
+      await AsyncStorage.setItem(QUIZ_STATS_KEY, JSON.stringify(nextStats));
+    } catch (_err) {
+      // Non-blocking stats save
+    }
+  };
+
   const handleNext = () => {
     if (!hasAnswered) return;
     if (isLastQuestion) {
+      saveQuizResult(score);
       setIsFinished(true);
     } else {
       setCurrentIndex((prev) => prev + 1);

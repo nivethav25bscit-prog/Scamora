@@ -151,6 +151,62 @@ export function AuthProvider({ children }) {
     }
   }
 
+  async function updateProfile({ name, email }) {
+    try {
+      const trimmedName = (name || '').trim();
+      const normalizedEmail = (email || '').trim().toLowerCase();
+
+      if (!trimmedName || !normalizedEmail) {
+        return {
+          success: false,
+          error: 'Name and email are required.',
+        };
+      }
+
+      const users = await readUsers();
+      const duplicate = users.some(
+        (u) =>
+          u.id !== user?.id &&
+          (u.email || '').toLowerCase() === normalizedEmail
+      );
+
+      if (duplicate) {
+        return {
+          success: false,
+          error: 'Another account already uses this email address.',
+        };
+      }
+
+      const updatedUsers = users.map((u) =>
+        u.id === user?.id
+          ? { ...u, name: trimmedName, email: normalizedEmail }
+          : u
+      );
+      await AsyncStorage.setItem(
+        USERS_STORAGE_KEY,
+        JSON.stringify(updatedUsers)
+      );
+
+      const nextSession = {
+        ...user,
+        name: trimmedName,
+        email: normalizedEmail,
+      };
+      await AsyncStorage.setItem(
+        SESSION_STORAGE_KEY,
+        JSON.stringify(nextSession)
+      );
+      setUser(nextSession);
+
+      return { success: true, user: nextSession };
+    } catch (_err) {
+      return {
+        success: false,
+        error: 'Unable to update profile. Please try again.',
+      };
+    }
+  }
+
   async function logout() {
     try {
       await AsyncStorage.removeItem(SESSION_STORAGE_KEY);
@@ -167,6 +223,7 @@ export function AuthProvider({ children }) {
         isLoading,
         register,
         login,
+        updateProfile,
         logout,
       }}
     >

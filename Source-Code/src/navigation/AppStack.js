@@ -4,6 +4,7 @@ import BookmarksScreen from '../screens/BookmarksScreen';
 import EmergencyScreen from '../screens/EmergencyScreen';
 import HomeScreen from '../screens/HomeScreen';
 import MessageCheckerScreen from '../screens/MessageCheckerScreen';
+import ProfileScreen from '../screens/ProfileScreen';
 import QuizScreen from '../screens/QuizScreen';
 import ResourcesScreen from '../screens/ResourcesScreen';
 import RightsScreen from '../screens/RightsScreen';
@@ -70,6 +71,11 @@ export default function AppStack() {
         name="Bookmarks"
         component={BookmarksScreen}
         options={{ title: 'Bookmarks' }}
+      />
+      <Stack.Screen
+        name="Profile"
+        component={ProfileScreen}
+        options={{ title: 'Profile' }}
       />
     </Stack.Navigator>
   );

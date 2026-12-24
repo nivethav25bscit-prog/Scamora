@@ -45,19 +45,28 @@ export default function ScamoraInput({
           onSubmitEditing={onSubmitEditing}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
+          accessibilityLabel={label || placeholder}
           style={styles.input}
         />
         {secureTextEntry ? (
           <TouchableOpacity
             onPress={() => setHidden((prev) => !prev)}
             style={styles.toggleBtn}
+            accessibilityRole="button"
             accessibilityLabel={hidden ? 'Show password' : 'Hide password'}
           >
             <Text style={styles.toggleText}>{hidden ? 'Show' : 'Hide'}</Text>
           </TouchableOpacity>
         ) : null}
       </View>
-      {error ? <Text style={styles.errorText}>{error}</Text> : null}
+      {error ? (
+        <Text
+          accessibilityLiveRegion="polite"
+          style={styles.errorText}
+        >
+          {error}
+        </Text>
+      ) : null}
     </View>
   );
 }

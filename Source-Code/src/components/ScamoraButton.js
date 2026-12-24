@@ -6,6 +6,9 @@ export default function ScamoraButton({
   title,
   onPress,
   variant = 'primary',
+  disabled = false,
+  accessibilityLabel,
+  accessibilityHint,
   style,
 }) {
   const isPrimary = variant === 'primary';
@@ -14,9 +17,15 @@ export default function ScamoraButton({
     <TouchableOpacity
       activeOpacity={0.85}
       onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel || title}
+      accessibilityHint={accessibilityHint}
+      accessibilityState={{ disabled }}
       style={[
         styles.base,
         isPrimary ? styles.primary : styles.secondary,
+        disabled && styles.disabled,
         style,
       ]}
     >
@@ -42,6 +51,9 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(6, 27, 43, 0.7)',
     borderWidth: 1.5,
     borderColor: colors.electricBlue,
+  },
+  disabled: {
+    opacity: 0.5,
   },
   primaryText: {
     color: colors.midnightBlack,

@@ -1,16 +1,53 @@
-import React from 'react';
-import { ActivityIndicator, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import {
+  ActivityIndicator,
+  Animated,
+  SafeAreaView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import { colors, shadows, spacing, typography } from '../theme/theme';
 
-export default function LoadingScreen() {
+export default function LoadingScreen({
+  message = 'Restoring your secure session...',
+}) {
+  const pulse = useRef(new Animated.Value(1)).current;
+
+  useEffect(() => {
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(pulse, {
+          toValue: 1.07,
+          duration: 800,
+          useNativeDriver: true,
+        }),
+        Animated.timing(pulse, {
+          toValue: 1,
+          duration: 800,
+          useNativeDriver: true,
+        }),
+      ])
+    );
+    loop.start();
+    return () => loop.stop();
+  }, [pulse]);
+
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={styles.container}>
-        <View style={styles.shieldOuter}>
+      <View
+        style={styles.container}
+        accessible
+        accessibilityRole="progressbar"
+        accessibilityLabel={message}
+      >
+        <Animated.View
+          style={[styles.shieldOuter, { transform: [{ scale: pulse }] }]}
+        >
           <View style={styles.shieldInner}>
             <Text style={styles.shieldIcon}>🛡️</Text>
           </View>
-        </View>
+        </Animated.View>
 
         <Text style={styles.brand}>SCAMORA</Text>
         <ActivityIndicator
@@ -18,7 +55,7 @@ export default function LoadingScreen() {
           color={colors.neonCyan}
           style={styles.spinner}
         />
-        <Text style={styles.statusText}>Restoring your secure session...</Text>
+        <Text style={styles.statusText}>{message}</Text>
       </View>
     </SafeAreaView>
   );
@@ -75,5 +112,6 @@ const styles = StyleSheet.create({
     color: colors.skyBlue,
     fontSize: typography.fontSize.sm,
     letterSpacing: 0.4,
+    textAlign: 'center',
   },
 });

@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import AnimatedFadeIn from '../components/AnimatedFadeIn';
 import { useBookmarks } from '../context/BookmarksContext';
 import { borderRadius, colors, shadows, spacing, typography } from '../theme/theme';
 
@@ -136,14 +137,20 @@ export default function BookmarksScreen({ navigation }) {
           contentContainerStyle={styles.listContent}
           showsVerticalScrollIndicator={false}
           ListEmptyComponent={
-            <View style={styles.emptyCard}>
+            <AnimatedFadeIn style={styles.emptyCard}>
               <Text style={styles.emptyIcon}>🔖</Text>
               <Text style={styles.emptyTitle}>No Saved Bookmarks Yet</Text>
               <Text style={styles.emptySubtitle}>
                 Tap the bookmark icon on any scam category, safety tip, or
                 educational guide to save it here for quick offline access.
               </Text>
-            </View>
+              <TouchableOpacity
+                onPress={() => navigation.navigate('Home')}
+                style={styles.exploreBtn}
+              >
+                <Text style={styles.exploreBtnText}>Explore Dashboard</Text>
+              </TouchableOpacity>
+            </AnimatedFadeIn>
           }
         />
       </View>
@@ -298,5 +305,18 @@ const styles = StyleSheet.create({
     fontSize: typography.fontSize.sm,
     textAlign: 'center',
     lineHeight: 20,
+    marginBottom: spacing.md,
+  },
+  exploreBtn: {
+    borderRadius: borderRadius.pill,
+    borderWidth: 1,
+    borderColor: colors.neonCyan,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 8,
+  },
+  exploreBtnText: {
+    color: colors.neonCyan,
+    fontSize: typography.fontSize.xs,
+    fontWeight: typography.fontWeight.bold,
   },
 });

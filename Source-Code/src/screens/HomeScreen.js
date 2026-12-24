@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import AnimatedFadeIn from '../components/AnimatedFadeIn';
 import ScamCategoryCard from '../components/ScamCategoryCard';
 import { useAuth } from '../context/AuthContext';
 import { useBookmarks } from '../context/BookmarksContext';
@@ -65,7 +66,7 @@ export default function HomeScreen({ navigation }) {
   };
 
   const renderHeader = () => (
-    <View>
+    <AnimatedFadeIn>
       {/* Welcome Header */}
       <View style={styles.headerRow}>
         <View style={styles.headerTextWrap}>
@@ -379,12 +380,12 @@ export default function HomeScreen({ navigation }) {
 
       {/* Category List Heading */}
       <View style={styles.sectionHeaderRow}>
-        <Text style={styles.sectionTitle}>Scam Categories</Text>
+        <Text style={styles.sectionTitle}>{t('scamCategoriesHeading')}</Text>
         <Text style={styles.sectionCount}>
           {filteredCategories.length} of {scamCategories.length}
         </Text>
       </View>
-    </View>
+    </AnimatedFadeIn>
   );
 
   const renderFooter = () => (
@@ -426,6 +427,14 @@ export default function HomeScreen({ navigation }) {
               <Text style={styles.emptyText}>
                 {t('noSearchMatches', { query: searchQuery })}
               </Text>
+              {searchQuery ? (
+                <TouchableOpacity
+                  onPress={() => setSearchQuery('')}
+                  style={styles.resetSearchBtn}
+                >
+                  <Text style={styles.resetSearchText}>{t('clear')}</Text>
+                </TouchableOpacity>
+              ) : null}
             </View>
           ) : null
         }
@@ -445,6 +454,9 @@ const styles = StyleSheet.create({
   listContent: {
     padding: spacing.md,
     paddingBottom: spacing.xl,
+    maxWidth: 720,
+    width: '100%',
+    alignSelf: 'center',
   },
   headerRow: {
     flexDirection: 'row',
@@ -895,6 +907,20 @@ const styles = StyleSheet.create({
   emptyText: {
     color: colors.textSecondary,
     fontSize: typography.fontSize.sm,
+    textAlign: 'center',
+  },
+  resetSearchBtn: {
+    marginTop: spacing.sm,
+    borderRadius: borderRadius.pill,
+    borderWidth: 1,
+    borderColor: colors.neonCyan,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 6,
+  },
+  resetSearchText: {
+    color: colors.neonCyan,
+    fontSize: typography.fontSize.xs,
+    fontWeight: typography.fontWeight.semibold,
   },
   emergencyBtn: {
     flexDirection: 'row',

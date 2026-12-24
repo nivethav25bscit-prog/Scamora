@@ -3,6 +3,7 @@ import {
   SafeAreaView,
   ScrollView,
   StyleSheet,
+  Switch,
   Text,
   TouchableOpacity,
   View,
@@ -14,6 +15,11 @@ import { useBookmarks } from '../context/BookmarksContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useProgress } from '../context/ProgressContext';
 import { borderRadius, colors, shadows, spacing, typography } from '../theme/theme';
+import {
+  disableDailyReminder,
+  enableDailyReminder,
+  getReminderSettings,
+} from '../utils/notifications';
 import { validateEmail, validateName } from '../utils/validation';
 
 export default function ProfileScreen({ navigation }) {
@@ -35,11 +41,37 @@ export default function ProfileScreen({ navigation }) {
   const [email, setEmail] = useState(user?.email || '');
   const [errors, setErrors] = useState({});
   const [statusMessage, setStatusMessage] = useState('');
+  const [reminderEnabled, setReminderEnabled] = useState(false);
+  const [reminderStatus, setReminderStatus] = useState('');
 
   useEffect(() => {
     setName(user?.name || '');
     setEmail(user?.email || '');
   }, [user]);
+
+  useEffect(() => {
+    getReminderSettings().then((settings) => {
+      setReminderEnabled(settings.enabled);
+    });
+  }, []);
+
+  const handleToggleReminder = async (nextValue) => {
+    setReminderStatus('');
+    if (nextValue) {
+      const res = await enableDailyReminder({ hour: 9, minute: 0 });
+      if (res.success) {
+        setReminderEnabled(true);
+        setReminderStatus('Daily 9:00 AM scam-awareness reminder enabled.');
+      } else {
+        setReminderEnabled(false);
+        setReminderStatus(res.error || 'Unable to enable reminders.');
+      }
+    } else {
+      await disableDailyReminder();
+      setReminderEnabled(false);
+      setReminderStatus('Daily reminders turned off.');
+    }
+  };
 
   const initials = (user?.name || 'G')
     .trim()
@@ -246,6 +278,31 @@ export default function ProfileScreen({ navigation }) {
           </View>
         </View>
 
+        {/* Daily Scam-Awareness Reminders */}
+        <View style={styles.sectionCard}>
+          <View style={styles.rowBetween}>
+            <View style={styles.reminderTextWrap}>
+              <Text style={styles.sectionTitle}>Daily Safety Reminders</Text>
+              <Text style={styles.langSub}>
+                Optional 9:00 AM daily scam-awareness tip (requires permission)
+              </Text>
+            </View>
+            <Switch
+              value={reminderEnabled}
+              onValueChange={handleToggleReminder}
+              trackColor={{
+                false: colors.midnightBlack,
+                true: colors.emeraldGreen,
+              }}
+              thumbColor={colors.white}
+              accessibilityLabel="Toggle daily scam-awareness reminders"
+            />
+          </View>
+          {reminderStatus ? (
+            <Text style={styles.reminderStatusText}>{reminderStatus}</Text>
+          ) : null}
+        </View>
+
         {/* Logout */}
         <ScamoraButton
           title={t('logout')}
@@ -266,6 +323,9 @@ const styles = StyleSheet.create({
   scrollContent: {
     padding: spacing.md,
     paddingBottom: spacing.xl,
+    maxWidth: 720,
+    width: '100%',
+    alignSelf: 'center',
   },
   profileCard: {
     backgroundColor: colors.deepNavy,
@@ -467,5 +527,14 @@ const styles = StyleSheet.create({
   langBtnTextActive: {
     color: colors.midnightBlack,
     fontWeight: typography.fontWeight.bold,
+  },
+  reminderTextWrap: {
+    flex: 1,
+    paddingRight: spacing.md,
+  },
+  reminderStatusText: {
+    color: colors.neonCyan,
+    fontSize: typography.fontSize.xs,
+    marginTop: spacing.xs,
   },
 });

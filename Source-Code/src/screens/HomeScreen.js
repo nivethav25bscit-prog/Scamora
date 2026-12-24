@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import {
-  Alert,
   FlatList,
   SafeAreaView,
   StyleSheet,
@@ -52,13 +51,7 @@ export default function HomeScreen({ navigation }) {
   }, [searchQuery]);
 
   const handleEmergencyHelp = () => {
-    Alert.alert(
-      'Emergency Scam Response',
-      '1. Call your bank immediately to freeze cards or UPI.\n' +
-        '2. Dial the National Cybercrime Helpline (1930) or file at cybercrime.gov.in.\n' +
-        '3. Save screenshots, call logs, and transaction IDs as legal evidence.',
-      [{ text: 'Understood', style: 'default' }]
-    );
+    navigation.navigate('Emergency');
   };
 
   const renderHeader = () => (

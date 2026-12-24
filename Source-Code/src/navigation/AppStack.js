@@ -1,5 +1,6 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import EmergencyScreen from '../screens/EmergencyScreen';
 import HomeScreen from '../screens/HomeScreen';
 import MessageCheckerScreen from '../screens/MessageCheckerScreen';
 import QuizScreen from '../screens/QuizScreen';
@@ -52,6 +53,11 @@ export default function AppStack() {
         name="MessageChecker"
         component={MessageCheckerScreen}
         options={{ title: 'Message Checker' }}
+      />
+      <Stack.Screen
+        name="Emergency"
+        component={EmergencyScreen}
+        options={{ title: 'Emergency Assistance' }}
       />
     </Stack.Navigator>
   );

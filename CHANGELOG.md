@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [73a5212] - 2026-12-24 14:34:00 IST
+
+- **Progression**: `03f29b8` --> `6184be4` --> `73a5212`
+- **Old Commit Hash**: `03f29b8`
+- **New Commit Hash**: `73a5212`
+- **Timestamp (IST)**: `2026-12-24 14:34:00 IST`
+- **Commit Message**: `Add emergency assistance.`
+
+### Progression Summary
+Created `Source-Code/src/screens/EmergencyScreen.js` with emergency response guidance for suspected financial fraud, account compromise, and identity theft.
+Included India's National Cybercrime Helpline (`1930`) with tap-to-call support, the official `cybercrime.gov.in` reporting portal link, and an evidence preservation checklist.
+Registered the `Emergency` route in `Source-Code/src/navigation/AppStack.js` and connected the dashboard Emergency Help button in `Source-Code/src/screens/HomeScreen.js`.
+
+### Keylogger Report
+No `.log` files were present in `setup/keylogger/Windows/logs/` (only `.gitkeep` exists).
+The keylogger was not active during this session, so no keystroke comparison is available for commit `73a5212`.
+
+---
+
 ## [03f29b8] - 2026-12-24 13:22:30 IST
 
 - **Progression**: `6295b03` --> `be69c2c` --> `03f29b8`

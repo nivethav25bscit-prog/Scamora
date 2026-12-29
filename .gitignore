@@ -21,3 +21,8 @@
 # OS noise
 .DS_Store
 Thumbs.db
+legacy-pwa/
+.idea/Common-Template/ 
+Common-Template/ 
+.idea/ 
+

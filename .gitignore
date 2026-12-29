@@ -26,3 +26,5 @@ legacy-pwa/
 Common-Template/ 
 .idea/ 
 
+.expo/
+node_modules/
